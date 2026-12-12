@@ -10,67 +10,69 @@ export const metadata: Metadata = {
 };
 
 /**
- * Konverteringssiden: alle «Book visning»-knapper lander her. Skjemaet står
- * øverst, uten distraksjoner, og det som trengs for å tørre å sende er
- * samlet ved siden av: hva som skjer etterpå, hvem som svarer, og at det
- * ikke koster noe.
+ * Konverteringssiden: alle «Book visning»-knapper lander her. På telefon
+ * kommer en kort hilsen fra Nina og Lars og så skjemaet med en gang. «Slik
+ * foregår det» og kontaktinfo står etter skjemaet. På PC står skjemaet til
+ * høyre og resten til venstre.
  */
+const STEPS = [
+  ["Send skjemaet", "Navn, e-post og en omtrentlig dato holder."],
+  ["Vi svarer så fort vi kan", "Dere får forslag til tidspunkt, gjerne en ettermiddag eller lørdag."],
+  ["Møt oss på gården", "Nina og Lars tar imot, og dere kan spørre om alt."],
+];
+
 export default function VisningPage() {
   return (
     <main>
-      <section className="mx-auto grid max-w-6xl gap-12 px-4 py-14 lg:grid-cols-[1fr_minmax(0,1.3fr)] lg:py-20">
+      <section className="mx-auto grid max-w-6xl gap-x-16 px-5 pt-10 pb-14 lg:grid-cols-[1fr_minmax(0,1.25fr)] lg:pt-16 lg:pb-20">
+        {/* Overskrift og hilsen */}
         <div>
-          <p className="text-xs tracking-[0.25em] uppercase text-muted-foreground">Book visning</p>
-          <h1 className="mt-3 font-serif text-4xl font-medium leading-tight sm:text-5xl">
+          <p className="text-[0.62rem] tracking-[0.3em] uppercase text-primary">Book visning</p>
+          <h1 className="mt-2.5 font-serif text-[clamp(1.75rem,1.2rem+2.4vw,3.2rem)] leading-[1.12] font-normal">
             Kom og se Østgaard med egne øyne
           </h1>
-          <p className="mt-4 text-muted-foreground">
-            Vi møter dere på gården, viser lokalene, hagen og vielsesplassen ved dammen, og
-            snakker om hvordan akkurat deres dag kan se ut. Visningen tar omtrent en time, er
-            uforpliktende og koster ingenting.
-          </p>
+          <div className="mt-5 flex items-center gap-4">
+            <div className="relative shrink-0 overflow-hidden" style={{ width: 76, aspectRatio: "370 / 434" }}>
+              <Image src="/images/landing/nina-og-lars.jpg" alt="Nina og Lars Garder" fill className="object-cover" sizes="100px" />
+            </div>
+            <div>
+              <p className="text-[0.85rem] leading-relaxed text-muted-foreground">
+                Vi tar imot dere på gården, viser alt og svarer på det dere lurer på. Omtrent en
+                time, uforpliktende og kostnadsfritt.
+              </p>
+              <p className="mt-1.5 font-serif text-[1.15rem] text-primary italic">Nina og Lars Garder</p>
+            </div>
+          </div>
+        </div>
 
-          <ol className="mt-8 space-y-4 text-sm">
-            {[
-              ["Send skjemaet", "Vi trenger bare navn, e-post og en omtrentlig dato."],
-              ["Vi svarer så fort vi kan", "Dere får forslag til tidspunkt, gjerne en ettermiddag eller lørdag."],
-              ["Møt oss på gården", "Nina og Lars tar imot, og dere kan stille alle spørsmål dere har."],
-            ].map(([h, t], i) => (
-              <li key={h} className="flex gap-4">
-                <span className="font-serif text-2xl leading-none text-muted-foreground">{i + 1}</span>
-                <div>
-                  <p className="font-medium">{h}</p>
-                  <p className="text-muted-foreground">{t}</p>
-                </div>
+        {/* Skjemaet: rett under hilsenen på telefon, til høyre på PC */}
+        <div className="mt-8 border bg-secondary/30 p-5 sm:p-8 lg:row-span-2 lg:mt-0 lg:self-start">
+          <VisningForm />
+        </div>
+
+        {/* Slik foregår det, og kontakt */}
+        <div className="mt-10">
+          <p className="text-[0.62rem] tracking-[0.3em] uppercase text-primary">Slik foregår det</p>
+          <ol className="mt-3">
+            {STEPS.map(([h, t], i) => (
+              <li key={h} className="grid grid-cols-[34px_1fr] gap-x-2.5 border-t py-3.5">
+                <span className="row-span-2 font-serif text-[1.6rem] leading-none text-primary/70">{i + 1}</span>
+                <p className="font-serif text-[1.15rem]">{h}</p>
+                <p className="text-[0.85rem] text-muted-foreground">{t}</p>
               </li>
             ))}
           </ol>
-
-          <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden border lg:block">
-            <Image
-              src="/images/landing/brudepar.jpg"
-              alt="Brudepar i hagen på Østgaard"
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-
-          <p className="mt-8 text-sm text-muted-foreground">
-            Vil dere heller ringe eller skrive direkte?{" "}
-            <a href={SITE.phoneHref} className="underline">
+          <p className="mt-6 text-[0.85rem] leading-relaxed text-muted-foreground">
+            Vil dere heller ringe eller skrive?{" "}
+            <a href={SITE.phoneHref} className="text-foreground underline">
               {SITE.phone}
             </a>{" "}
             eller{" "}
-            <a href={`mailto:${SITE.email}`} className="underline">
+            <a href={`mailto:${SITE.email}`} className="text-foreground underline">
               {SITE.email}
             </a>
-            . {SITE.openingHours}.
+            . Mandag til fredag kl. 9 til 15.
           </p>
-        </div>
-
-        <div className="border bg-secondary/30 p-6 sm:p-8">
-          <VisningForm />
         </div>
       </section>
     </main>
