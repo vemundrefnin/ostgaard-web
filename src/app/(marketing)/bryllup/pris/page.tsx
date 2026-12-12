@@ -33,14 +33,6 @@ const EXTRAS = [
 /** Laveste kuvertpris. Oppgraderingene (4, 5, 6 retter, grill) står i teksten under prisen. */
 const FROM_PRICE = Math.min(...MENUS.map((m) => m.price));
 
-const EXAMPLE_GUESTS = 80;
-
-/**
- * Ca.-pris per person for fire glass av husets vin under middagen.
- * MÅ FYLLES UT før siden går live på garder-ostgaard.no. Så lenge den er
- * null, vises ikke vinlinjen i regneeksempelet.
- */
-const WINE_PER_PERSON: number | null = null;
 
 /** Snarveiene nederst på siden. */
 const MORE = [
@@ -102,7 +94,7 @@ export default function PrisPage() {
           </ul>
         </section>
 
-        {/* Det som er med, regneeksempel og tillegg, lukket til man trykker */}
+        {/* Det som er med og tilleggene, lukket til man trykker */}
         <section className="mt-8 border-t">
           <details className="group border-b">
             <summary className={SUMMARY}>
@@ -120,56 +112,6 @@ export default function PrisPage() {
           </details>
           <details className="group border-b">
             <summary className={SUMMARY}>
-              Et regneeksempel
-              <ChevronDown aria-hidden className={CHEVRON} />
-            </summary>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {EXAMPLE_GUESTS} voksne gjester med tre retters middag
-              {WINE_PER_PERSON ? " og fire glass av husets vin under middagen" : ", før drikke og tillegg"}.
-            </p>
-            <dl className="mt-4 mb-4 divide-y border-y text-sm">
-              <div className="flex justify-between gap-6 py-3">
-                <dt className="text-muted-foreground">
-                  {EXAMPLE_GUESTS} gjester à {kr(FROM_PRICE)}
-                </dt>
-                <dd>{kr(EXAMPLE_GUESTS * FROM_PRICE)}</dd>
-              </div>
-              <div className="flex justify-between gap-6 py-3">
-                <dt className="text-muted-foreground">Lokalet</dt>
-                <dd>Inkludert</dd>
-              </div>
-              {WINE_PER_PERSON ? (
-                <div className="flex justify-between gap-6 py-3">
-                  <dt className="text-muted-foreground">
-                    Vin til middagen, ca. {kr(WINE_PER_PERSON)} per person
-                  </dt>
-                  <dd>ca. {kr(EXAMPLE_GUESTS * WINE_PER_PERSON)}</dd>
-                </div>
-              ) : null}
-              <div className="flex justify-between gap-6 py-3 font-serif text-lg">
-                <dt>{WINE_PER_PERSON ? "Sum med vin til middagen" : "Sum før drikke"}</dt>
-                <dd>
-                  {WINE_PER_PERSON ? "ca. " : ""}
-                  {kr(EXAMPLE_GUESTS * (FROM_PRICE + (WINE_PER_PERSON ?? 0)))}
-                </dd>
-              </div>
-            </dl>
-            {WINE_PER_PERSON ? (
-              <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
-                Drikke kan tilpasses, også alkoholfritt, egen barmeny eller etter forbruk.
-              </p>
-            ) : null}
-            <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
-              Vi hjelper dere gjerne med å sette opp et mer konkret regneeksempel med
-              deres ønsker.{" "}
-              <a href="/visning" className="text-primary hover:underline" data-cta="Pris: be om regneeksempel">
-                Bare si ifra
-              </a>
-              .
-            </p>
-          </details>
-          <details className="group border-b">
-            <summary className={SUMMARY}>
               Tillegg dere kan velge
               <ChevronDown aria-hidden className={CHEVRON} />
             </summary>
@@ -183,6 +125,22 @@ export default function PrisPage() {
           </details>
         </section>
 
+        {/* Totalen regner vi ut sammen med paret, ikke på nettsiden */}
+        <section className="mt-10 border-l-2 border-primary pl-5">
+          <h2 className="font-serif text-[1.5rem] leading-tight font-normal">Hva blir totalen?</h2>
+          <p className="mt-2.5 text-[0.9rem] leading-relaxed text-muted-foreground">
+            Drikke, tillegg og antall gjester varierer fra bryllup til bryllup. Etter
+            visningen regner vi sammen med dere ut omtrent hva bryllupet vil koste, ut fra
+            hvordan dere ønsker at dagen skal se ut og det dere vet så langt.
+          </p>
+          <a
+            href="/visning"
+            data-cta="Book visning (totalen)"
+            className="mt-4 inline-flex items-center gap-1.5 text-[0.66rem] tracking-[0.2em] uppercase text-primary hover:underline"
+          >
+            Book gratis visning <ArrowRight className="size-3" />
+          </a>
+        </section>
       </div>
 
       {/* Neste steg, oppå et bilde av Gildehallen */}
@@ -205,7 +163,7 @@ export default function PrisPage() {
             Kom og se gården
           </h2>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-cream/85">
-            Vi går rundt sammen, og regner på akkurat deres bryllup mens vi snakker.
+            Vi går rundt sammen og snakker om hvordan dere ønsker at dagen skal være.
             Kostnadsfritt og uforpliktende.
           </p>
           <a
