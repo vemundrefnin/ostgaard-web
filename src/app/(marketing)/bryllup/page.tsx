@@ -115,11 +115,7 @@ export default function BryllupPage() {
 
       <div className="mx-auto max-w-6xl px-5 pt-6 pb-14 lg:pt-10">
       <p className="max-w-2xl text-[0.95rem] leading-relaxed text-muted-foreground lg:text-[1.05rem]">
-        Vielse, middag og fest på samme gård, rett over én time fra Oslo. Fra{" "}
-        <Link href="/bryllup/intimt" className="text-primary hover:underline">
-          de mest intime samlingene
-        </Link>{" "}
-        til fester med 150 gjester.
+        Vielse, middag og fest på samme gård, rett over én time fra Oslo.
       </p>
       <dl className="mt-6 grid max-w-3xl grid-cols-3 border-y">
         {FACTS.map((f, i) => (
