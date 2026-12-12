@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-Offentlig nettside for Østgaard (garder-ostgaard.no): forsiden, bryllupssidene
-og infosidene til leverandører. Next.js App Router på Vercel. Ingen database,
+Offentlig nettside for Østgaard (garder-ostgaard.no): forsiden, bryllupssidene,
+selskap og kurs, lokalene og visning. Next.js App Router på Vercel. Ingen database,
 ingen innlogging, ingen hemmeligheter. Alt innhold ligger i kode, og alle
 sider er statiske.
 
@@ -59,8 +59,7 @@ Den som redigerer er ofte ikke utvikler. Gjør det enkelt:
 | Selskap, kurs og fest (alt utenom bryllup) | `src/app/(marketing)/selskap/page.tsx`, tekstene i `src/lib/landing/arrangementer.ts` og `season.ts` |
 | Båndet under toppbildet på forsiden | `CAMPAIGNS` i `src/lib/landing/season.ts` |
 | Topp og bunn på markedssidene | `src/app/(marketing)/layout.tsx` |
-| Infosider til leverandører (DJ, fotograf, utstyr) | `src/app/info/<sti>/page.tsx` |
-| Bilder og video | `public/images/landing/` og `public/images/info/` |
+| Bilder og video | `public/images/landing/` |
 | Kontaktinfo, adresse, sosiale medier, booking-lenker | `src/lib/site.ts` (`SITE`) |
 | Liste over alle sider (gir sitemap og llms.txt) | `src/lib/site.ts` (`PAGES`) |
 | Visningsskjemaet | `src/components/visning-form.tsx`, siden `/visning`, sendes via `src/app/api/visning/route.ts` til kjøreplan-appen |
@@ -105,8 +104,7 @@ Adresser lever i e-poster, bokmerker, QR-koder og Googles indeks.
 - Norsk bokmål. Ingen tankestrek (—) eller « – » i brukervendt tekst, skriv om
   med komma eller punktum.
 - Ikke pur rent hvitt eller rent svart. Fargene heter cream, parchment, ink,
-  moss, brass og linen og ligger i `globals.css`. Markedssidene er mørke (`.mork`),
-  infosidene lyse.
+  moss, brass og linen og ligger i `globals.css`. Markedssidene er mørke (`.mork`).
 - Menyprisene står i `src/lib/priser.ts` (vises på prissiden),
   tilleggene i `src/app/(marketing)/bryllup/pris/page.tsx`. Endrer du dem, sjekk
   at tallene stemmer med det kjøreplan-appen bruker.
