@@ -42,7 +42,7 @@ const PATHS = [
   },
   {
     title: "Hva koster det?",
-    text: "Alle prisene, med lokalet inkludert, og et regneeksempel.",
+    text: "Alle prisene, med lokalet inkludert, og hva som er med.",
     href: "/bryllup/pris",
     image: "/images/landing/gildehallen-gjester.jpg",
     alt: "Smilende gjester ved bordene i Gildehallen under lysslyngene",
