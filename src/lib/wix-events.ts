@@ -117,3 +117,30 @@ export function formatEventDate(iso: string): string {
     timeZone: "Europe/Oslo",
   }).format(new Date(iso));
 }
+
+/** Dag og kort måned til datorammen, for eksempel { day: "23", month: "jan" }. */
+export function eventDay(iso: string): { day: string; month: string } {
+  const parts = new Intl.DateTimeFormat("nb-NO", {
+    day: "numeric",
+    month: "short",
+    timeZone: "Europe/Oslo",
+  }).formatToParts(new Date(iso));
+  const day = parts.find((p) => p.type === "day")?.value ?? "";
+  const month = (parts.find((p) => p.type === "month")?.value ?? "").replace(".", "");
+  return { day, month };
+}
+
+/** Ukedag, dato og klokkeslett, for eksempel «Lørdag 23. januar kl. 13». */
+export function formatEventWhen(iso: string): string {
+  const d = new Date(iso);
+  const date = formatEventDate(iso);
+  const time = new Intl.DateTimeFormat("nb-NO", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Europe/Oslo",
+  })
+    .format(d)
+    .replace(":00", "")
+    .replace(/^0/, "");
+  return `${date.charAt(0).toUpperCase()}${date.slice(1)} kl. ${time}`;
+}
