@@ -75,7 +75,7 @@ const REVIEWS: Review[] = [
 /** Tre steg fra første besøk til bryllupsdag, vist som tidslinje. */
 const PLAN = [
   { title: "Book en visning", text: "Kom og se gården. Gratis og uforpliktende." },
-  { title: "Planlegg alt på ett sted", text: "Meny, gjester og bordplan i deres egen kjøreplan." },
+  { title: "Planlegg alt på ett sted", text: "Meny, gjester og bordplan i deres egen digitale kjøreplan." },
   { title: "Nyt dagen", text: "Vertskapet styrer resten, dere kan bare være til stede." },
 ];
 

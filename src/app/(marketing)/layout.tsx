@@ -23,8 +23,6 @@ const SHORTCUTS = [
  * den. Innhold portert fra garder-ostgaard.no. Booking og billettsalg
  * (arrangementer, afternoon tea, visning) ligger fortsatt i det eksisterende
  * systemet og lenkes ut; disse sidene skal aldri erstatte de flytene.
- *
- * /info/* har sin egen, enklere ramme (src/app/info/layout.tsx).
  */
 
 export default function MarketingLayout({ children }: { children: ReactNode }) {

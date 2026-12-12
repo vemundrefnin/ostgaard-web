@@ -71,7 +71,7 @@ export interface SitePage {
   changeFrequency: "weekly" | "monthly" | "yearly";
   priority: number;
   /** Gruppering i llms.txt. */
-  section: "Hovedsider" | "Bryllup" | "Praktisk informasjon til leverandører";
+  section: "Hovedsider" | "Bryllup";
 }
 
 /**
@@ -149,78 +149,6 @@ export const PAGES: SitePage[] = [
     changeFrequency: "monthly",
     priority: 0.7,
     section: "Bryllup",
-  },
-  {
-    path: "/info/dj",
-    title: "DJ i bryllup på Østgaard",
-    description: "Praktisk informasjon til DJ: lydanlegg, strøm, rigging og tider.",
-    changeFrequency: "yearly",
-    priority: 0.3,
-    section: "Praktisk informasjon til leverandører",
-  },
-  {
-    path: "/info/fotograf",
-    title: "Fotograf i bryllup på Østgaard",
-    description: "Praktisk informasjon til fotograf: lys, steder og tider på gården.",
-    changeFrequency: "yearly",
-    priority: 0.3,
-    section: "Praktisk informasjon til leverandører",
-  },
-  {
-    path: "/info/toastmaster",
-    title: "Toastmaster i bryllup på Østgaard",
-    description: "Praktisk informasjon til toastmaster: mikrofon, kjøreplan og samarbeid med kjøkkenet.",
-    changeFrequency: "yearly",
-    priority: 0.3,
-    section: "Praktisk informasjon til leverandører",
-  },
-  {
-    path: "/info/servitor",
-    title: "Servitør i bryllup på Østgaard",
-    description: "Praktisk informasjon til servitører som jobber på Østgaard.",
-    changeFrequency: "yearly",
-    priority: 0.3,
-    section: "Praktisk informasjon til leverandører",
-  },
-  {
-    path: "/info/hoyttaler",
-    title: "Høyttaler: JBL PartyBox 720 på Østgaard",
-    description: "Slik kobler du til og bruker høyttaleren.",
-    changeFrequency: "yearly",
-    priority: 0.2,
-    section: "Praktisk informasjon til leverandører",
-  },
-  {
-    path: "/info/soundboks",
-    title: "Soundboks på Østgaard",
-    description: "Slik kobler du til og bruker Soundboks-høyttaleren.",
-    changeFrequency: "yearly",
-    priority: 0.2,
-    section: "Praktisk informasjon til leverandører",
-  },
-  {
-    path: "/info/mikrofon",
-    title: "Mikrofon på Østgaard",
-    description: "Slik bruker du den trådløse mikrofonen.",
-    changeFrequency: "yearly",
-    priority: 0.2,
-    section: "Praktisk informasjon til leverandører",
-  },
-  {
-    path: "/info/myggmikrofon",
-    title: "Myggmikrofon på Østgaard",
-    description: "Slik bruker du myggmikrofonen til vielse og taler.",
-    changeFrequency: "yearly",
-    priority: 0.2,
-    section: "Praktisk informasjon til leverandører",
-  },
-  {
-    path: "/info/prosjektor",
-    title: "Prosjektor og lerret på Østgaard",
-    description: "Slik kobler du til prosjektoren og setter opp lerretet.",
-    changeFrequency: "yearly",
-    priority: 0.2,
-    section: "Praktisk informasjon til leverandører",
   },
 ];
 

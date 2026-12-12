@@ -5,7 +5,7 @@
  * Østgaards uttrykk: klassisk, stødig, varmt. Aldri rent hvitt, aldri rent
  * svart. Palett: cream / parchment / ink / moss / brass / linen. Samme tokens
  * som kjøreplan-appen, så de to ser ut som ett merke. Markedssidene er mørke
- * (se .mork nederst), infosidene til leverandører er lyse.
+ * (se .mork nederst).
  */
 
 @theme inline {
@@ -94,7 +94,7 @@
 /*
  * Mørke markedssider. Rammen i (marketing)/layout.tsx har klassen, og fargene
  * byttes på hele dokumentet, så sider, meny og bunntekst følger med uten egen
- * kode. /info/* har sin egen ramme og forblir lys.
+ * kode.
  */
 :root:has(.mork),
 .mork {
