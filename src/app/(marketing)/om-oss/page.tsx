@@ -4,9 +4,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 /**
- * Historien om Østgaard. Forsiden viser bare tre tall (FACTS i forsiden) og
- * lenker hit. Den gamle Wix-adressen /om-oss er den samme, så gamle lenker og
- * Google-treff havner rett her.
+ * Om Østgaard, skrevet som en hilsen fra Nina og Lars Garder. Den gamle
+ * Wix-adressen /om-oss er den samme, så gamle lenker og Google-treff havner
+ * rett her.
  *
  * Merk: 1636 gjelder lokalene. Når gården ble familieeid skal ikke stå her,
  * bruk «7. generasjon».
@@ -18,25 +18,20 @@ export const metadata: Metadata = {
     "Østgaard i Halden har vært stedet for feiring og sammenkomster siden 1636. I dag drives gården av 7. generasjon, Nina og Lars Garder, sammen med sine fire barn.",
 };
 
-const H2 = "font-serif text-[clamp(1.45rem,1.1rem+1.8vw,2.4rem)] leading-[1.15] font-normal";
-const BTN =
-  "inline-flex min-h-[46px] items-center justify-center gap-2 border border-primary bg-primary px-[22px] text-[0.66rem] tracking-[0.22em] uppercase text-primary-foreground transition-colors hover:bg-primary/85";
-const LINK = "inline-flex items-center gap-1.5 text-[0.66rem] tracking-[0.2em] uppercase text-primary hover:underline";
-
-const HISTORY = [
-  { when: "1636", what: "Lokalene bygges, og Østgaard blir stedet for feiring og sammenkomster." },
-  { when: "I dag", what: "7. generasjon: Nina og Lars Garder driver gården med sine fire barn." },
-  { when: "500+", what: "Minnerike begivenheter: bryllup, jubileer, kurs og konferanser." },
+const FACTS = [
+  { value: "1636", label: "Lokalene bygges" },
+  { value: "7.", label: "generasjon" },
+  { value: "500+", label: "feiringer" },
 ];
 
 export default function OmOssPage() {
   return (
-    <main className="text-[15px] leading-[1.62] lg:text-base">
-      {/* Toppen */}
-      <section className="relative flex min-h-[60svh] items-end overflow-hidden text-cream">
+    <main>
+      {/* Toppen: samme stil som de andre markedssidene */}
+      <section className="relative flex min-h-[52svh] items-end overflow-hidden text-cream lg:min-h-[60svh]">
         <Image
-          src="/images/landing/hovedhuset-regnbue.jpg"
-          alt="Hovedhuset på Østgaard med regnbue over"
+          src="/images/landing/lokaler/gildehallen-03.jpg"
+          alt="Den grønne døren i Gildehallen pyntet med en bue av blomster"
           fill
           priority
           className="object-cover"
@@ -52,63 +47,122 @@ export default function OmOssPage() {
         />
         <div className="relative mx-auto w-full max-w-6xl px-5 pt-24 pb-8">
           <p className="text-[0.62rem] tracking-[0.3em] uppercase text-[hsl(38_55%_74%)]">Om Østgaard</p>
-          <h1 className="mt-2.5 font-serif text-[clamp(1.9rem,1.2rem+3vw,4rem)] leading-[1.12] font-normal">
-            Feiring og sammenkomster siden 1636
+          <h1 className="mt-2.5 max-w-3xl font-serif text-[clamp(1.9rem,1.2rem+3vw,4rem)] leading-[1.12] font-normal">
+            Velkommen til oss
           </h1>
         </div>
       </section>
 
-      {/* Historien */}
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-14 lg:grid-cols-[3fr_2fr] lg:gap-16 lg:py-20">
-        <div>
-          <p className="text-[0.62rem] tracking-[0.3em] uppercase text-primary">Drevet av 7. generasjon</p>
-          <h2 className={`mt-2.5 ${H2}`}>Et vertskap med lang historie</h2>
-          <div className="mt-4 space-y-4 text-[0.95rem] leading-relaxed text-muted-foreground lg:text-[1.05rem]">
-            <p>
-              Østgaard har siden 1636 vært stedet for feiring og hyggelige
-              sammenkomster, en stolt tradisjon vi viderefører med ekte glede. I
-              dag drives gården av 7. generasjon, ekteparet Nina og Lars Garder,
-              og de har med seg sine fire barn i driften.
-            </p>
-            <p>
-              Vi har vært vertskap for TV-innspillinger som{" "}
-              <em>Gift ved første blikk</em> og andre store produksjoner, og vi
-              tar gjerne imot små og store feiringer med åpne armer.
-            </p>
-          </div>
+      {/* Hilsenen fra familien */}
+      <section className="mx-auto max-w-2xl px-5 pt-10 pb-8 lg:pt-16">
+        <div className="space-y-4 font-serif text-[1.2rem] leading-[1.55] italic lg:text-[1.4rem]">
+          <p>
+            Lokalene våre ble bygget i 1636, og siden den gang har gården vært
+            et sted der folk samles for å feire. Vi er 7. generasjon som tar
+            imot gjester her, og vi har med oss våre fire barn i driften.
+          </p>
+          <p>
+            Det beste vi vet er å se en dag vi har planlagt sammen med dere,
+            bli akkurat slik dere ønsket.
+          </p>
         </div>
-
-        <ol className="grid content-start gap-7 border-l border-primary/45 pl-6">
-          {HISTORY.map((h) => (
-            <li key={h.when} className="relative">
-              <span aria-hidden className="absolute top-[9px] -left-[29px] size-[9px] rounded-full bg-primary" />
-              <p className="font-serif text-[1.4rem] leading-tight">{h.when}</p>
-              <p className="mt-1 text-[0.88rem] leading-relaxed text-muted-foreground">{h.what}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="mt-6 flex items-center gap-5">
+          {/* Bildet er bare 370 px bredt, så det vises lite for å holde seg skarpt */}
+          <div className="relative shrink-0 overflow-hidden" style={{ width: 130, aspectRatio: "370 / 434" }}>
+            <Image
+              src="/images/landing/nina-og-lars.jpg"
+              alt="Nina og Lars Garder"
+              fill
+              className="object-cover"
+              sizes="150px"
+            />
+          </div>
+          <p className="font-serif text-[1.35rem] leading-snug text-primary italic">Nina og Lars Garder</p>
+        </div>
       </section>
 
-      {/* Avslutning */}
-      <section className="border-t bg-secondary">
-        <div className="mx-auto max-w-3xl px-5 py-16 text-center">
-          <h2 className={H2}>Kom og se gården</h2>
-          <p className="mx-auto mt-3 max-w-xl text-[0.95rem] leading-relaxed text-muted-foreground">
-            Vi viser dere gjerne rundt i lokalene og uteområdene. Uforpliktende
-            og kostnadsfritt.
+      {/* Tre tall */}
+      <section className="mx-auto max-w-2xl px-5 pb-10">
+        <dl className="grid grid-cols-3 border-y py-5 text-center">
+          {FACTS.map((f) => (
+            <div key={f.label} className="flex flex-col-reverse">
+              <dt className="mt-1 text-[0.6rem] tracking-[0.16em] uppercase text-muted-foreground">{f.label}</dt>
+              <dd className="font-serif text-[1.75rem] leading-none text-primary lg:text-[2.2rem]">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* To bilder fra gården */}
+      <section className="mx-auto max-w-4xl md:px-5">
+        <div className="grid grid-cols-2 gap-1.5">
+          <div className="relative aspect-[3/4] overflow-hidden">
+            <Image
+              src="/images/landing/lokaler/paviljongen-04.jpg"
+              alt="Paviljongen speiler seg i dammen"
+              fill
+              className="object-cover"
+              sizes="(min-width: 896px) 440px, 50vw"
+            />
+          </div>
+          <div className="relative aspect-[3/4] overflow-hidden">
+            <Image
+              src="/images/landing/hovedhuset-regnbue.jpg"
+              alt="Hovedhuset på Østgaard med regnbue over"
+              fill
+              className="object-cover"
+              sizes="(min-width: 896px) 440px, 50vw"
+            />
+          </div>
+        </div>
+        <p className="px-5 pt-3 pb-12 text-[0.85rem] text-muted-foreground md:px-0">
+          Gården ligger i Halden, rett over én time fra Oslo.
+        </p>
+      </section>
+
+      {/* Neste steg, oppå et bilde fra dammen */}
+      <section className="relative overflow-hidden text-center text-cream">
+        <Image
+          src="/images/landing/lokaler/paviljongen-11.jpg"
+          alt="Utevielse ved dammen sett ovenfra"
+          fill
+          className="object-cover"
+          sizes="100vw"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(to bottom, hsl(80 14% 9% / .6), hsl(80 14% 9% / .88))" }}
+        />
+        <div className="relative mx-auto max-w-2xl px-5 py-16 lg:py-24">
+          <p className="text-[0.62rem] tracking-[0.3em] uppercase text-[hsl(38_55%_74%)]">Neste steg</p>
+          <h2 className="mt-2.5 font-serif text-[clamp(1.55rem,1.1rem+2.2vw,3.1rem)] leading-[1.14] font-normal">
+            Kom og hils på oss
+          </h2>
+          <p className="mt-3 text-[0.95rem] leading-relaxed text-cream/85">
+            Vi viser dere rundt. Kostnadsfritt og uforpliktende.
           </p>
-          <div className="mt-6 flex flex-col items-center gap-4">
-            <a href="/visning" className={BTN} data-cta="Om oss: book visning">
-              Book gratis visning
-            </a>
-            <Link href="/selskap" className={LINK}>
-              Selskap, kurs og fest <ArrowRight className="size-3" />
+          <a
+            href="/visning"
+            data-cta="Book visning (om oss)"
+            className="mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 border border-primary bg-primary px-[22px] text-[0.66rem] tracking-[0.22em] uppercase text-primary-foreground transition-colors hover:bg-primary/85"
+          >
+            Book gratis visning
+          </a>
+          <div>
+            <Link
+              href="/lokaler"
+              className="mt-4 inline-flex items-center gap-1.5 text-[0.66rem] tracking-[0.2em] uppercase text-[hsl(38_55%_74%)] hover:underline"
+            >
+              Se lokalene <ArrowRight className="size-3" />
             </Link>
           </div>
         </div>
       </section>
 
-      <p className="mx-auto max-w-6xl px-5 py-4 text-xs text-muted-foreground">Foto øverst: Sara Kiserud</p>
+      <p className="mx-auto max-w-3xl px-5 py-4 text-xs text-muted-foreground">
+        Foto: Birthe Havnes, Sara Kiserud og Helena Christerdotter
+      </p>
     </main>
   );
 }
