@@ -23,7 +23,7 @@ export function GET() {
       "Gården har flere selskapslokaler (Gildehallen, Låvetoppen, Kurommet og Fru Østgaard), " +
       "utevielsesplass ved dammen og eget kjøkken. " +
       "Hovedproduktet er bryllup med vielse og fest på samme sted, og avtale med Home Hotel Park i Halden for overnatting. " +
-      "Gården holder også konserter, utstillinger, afternoon tea og bedriftsarrangementer.",
+      "Gården holder også konserter, afternoon tea og bedriftsarrangementer.",
     "",
     `Kontakt: ${SITE.email}, ${SITE.phone} (${SITE.openingHours.toLowerCase()}). ` +
       `Adresse: ${SITE.address.street}, ${SITE.address.postalCode} ${SITE.address.city}, Norge.`,

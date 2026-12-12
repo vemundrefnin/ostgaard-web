@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { onlyUpcoming, type SiteEvent } from "./wix-events";
+import { eventDay, formatEventWhen, onlyUpcoming, type SiteEvent } from "./wix-events";
 import FALLBACK from "@/content/events.json";
 
 const ev = (title: string, start: string): SiteEvent => ({
@@ -31,5 +31,16 @@ describe("events.json (fallback)", () => {
       expect(e.href).toMatch(/^https?:\/\//);
       expect(["Kjøp billetter", "Svar på invitasjon", "Mer informasjon"]).toContain(e.action);
     }
+  });
+});
+
+describe("datoene i listen", () => {
+  it("gir dag og kort måned i norsk tid", () => {
+    expect(eventDay("2027-01-23T23:30:00Z")).toEqual({ day: "24", month: "jan" });
+  });
+
+  it("skriver ukedag, dato og klokkeslett", () => {
+    expect(formatEventWhen("2027-01-23T13:00:00+01:00")).toBe("Lørdag 23. januar kl. 13");
+    expect(formatEventWhen("2027-02-06T19:30:00+01:00")).toBe("Lørdag 6. februar kl. 19:30");
   });
 });

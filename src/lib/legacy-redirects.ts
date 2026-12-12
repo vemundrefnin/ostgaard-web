@@ -39,22 +39,22 @@ export const LEGACY_REDIRECTS: Redirect[] = [
   { source: "/general-clean", destination: "/om-oss", permanent: true },
 
   // Utstillinger (about-1 var «VELKOMMEN TIL EKSKLUSIVE UTSTILLINGER»-målet)
-  { source: "/about-1", destination: "/#utstillinger", permanent: true },
-  { source: "/kopi-av-galleri", destination: "/#utstillinger", permanent: true },
+  { source: "/about-1", destination: "/#arrangementer", permanent: true },
+  { source: "/kopi-av-galleri", destination: "/#arrangementer", permanent: true },
 
   // Arrangementer og billetter. Wildcarden dekker alle ~68 event-URL-ene.
   { source: "/event-list", destination: "/#arrangementer", permanent: true },
   { source: "/event-details/:slug*", destination: "/#arrangementer", permanent: true },
 
   // Afternoon tea-booking i Wix. Fanges av Google og må følge med ved flyttingen.
-  { source: "/service-page/:slug*", destination: "/#fru-ostgaard", permanent: true },
-  { source: "/booking-calendar/:slug*", destination: "/#fru-ostgaard", permanent: true },
+  { source: "/service-page/:slug*", destination: "/#arrangementer", permanent: true },
+  { source: "/booking-calendar/:slug*", destination: "/#arrangementer", permanent: true },
 
   // Fru Østgaard, mat og gavekort
-  { source: "/food-and-drinks", destination: "/#fru-ostgaard", permanent: true },
-  { source: "/kopi-av-mat-og-drikke-1", destination: "/#fru-ostgaard", permanent: true },
-  { source: "/kopi-av-mat-og-drikke-2", destination: "/#fru-ostgaard", permanent: true },
-  { source: "/gift-card", destination: "/#fru-ostgaard", permanent: true },
+  { source: "/food-and-drinks", destination: "/selskap", permanent: true },
+  { source: "/kopi-av-mat-og-drikke-1", destination: "/selskap", permanent: true },
+  { source: "/kopi-av-mat-og-drikke-2", destination: "/selskap", permanent: true },
+  { source: "/gift-card", destination: "/#arrangementer", permanent: true },
 
   // Bedrift
   { source: "/for-bedrifter", destination: "/selskap#kurs", permanent: true },

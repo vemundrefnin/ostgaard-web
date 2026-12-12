@@ -5,7 +5,7 @@ import { HeroSlides } from "@/components/landing/hero-slides";
 import { Reviews, type Review } from "@/components/landing/reviews";
 import { seasonBand } from "@/lib/landing/season";
 import { eventHref } from "@/lib/landing/arrangementer";
-import { formatEventDate, upcomingEvents } from "@/lib/wix-events";
+import { eventDay, formatEventWhen, upcomingEvents } from "@/lib/wix-events";
 
 /**
  * Ny forside — innhold portert fra dagens garder-ostgaard.no (Østgaards eget
@@ -14,7 +14,6 @@ import { formatEventDate, upcomingEvents } from "@/lib/wix-events";
  * skal ikke erstatte de flytene.
  */
 
-const WIX = SITE.booking.base;
 
 /** Sesongbåndet leses per time, så månedsskiftet slår inn av seg selv. */
 export const revalidate = 3600;
@@ -287,91 +286,41 @@ export default async function LandingPage() {
             Det skjer på Østgaard
           </h2>
           {events.length > 0 ? (
-            <div className="mt-10 divide-y border-y">
-              {events.map((e) => (
-                <div key={e.href + e.start} className="flex flex-wrap items-center justify-between gap-3 py-5">
-                  <div>
-                    <p className="font-serif text-lg">{e.title}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {formatEventDate(e.start)}
-                      {e.location ? ` · ${e.location}` : ""}
-                    </p>
-                  </div>
-                  <a
-                    href={e.href}
-                    className="inline-flex items-center border border-primary px-4 py-2 text-xs tracking-[0.18em] uppercase text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            <div className="mt-6 border-t lg:mt-10">
+              {events.map((e) => {
+                const { day, month } = eventDay(e.start);
+                return (
+                  <div
+                    key={e.href + e.start}
+                    className="grid grid-cols-[54px_1fr] items-center gap-x-4 border-b py-4 lg:grid-cols-[64px_1fr_auto] lg:py-5"
                   >
-                    {e.action}
-                  </a>
-                </div>
-              ))}
+                    <div className="border border-primary/50 py-1.5 text-center">
+                      <span className="block font-serif text-[1.5rem] leading-none text-primary lg:text-[1.8rem]">{day}</span>
+                      <span className="text-[0.55rem] tracking-[0.2em] uppercase text-muted-foreground">{month}</span>
+                    </div>
+                    <div>
+                      <p className="font-serif text-[1.1rem] leading-snug lg:text-[1.3rem]">{e.title}</p>
+                      <p className="mt-0.5 text-[0.78rem] text-muted-foreground">{formatEventWhen(e.start)}</p>
+                    </div>
+                    <a
+                      href={e.href}
+                      className="col-start-2 mt-1.5 inline-flex items-center gap-1.5 justify-self-start text-[0.6rem] tracking-[0.2em] uppercase text-primary hover:underline lg:col-start-3 lg:mt-0"
+                    >
+                      {e.action} <ArrowRight className="size-3" />
+                    </a>
+                  </div>
+                );
+              })}
             </div>
           ) : (
-            <p className="mt-6 text-muted-foreground">
-              Ingen arrangementer er lagt ut akkurat nå. Følg oss på Instagram, så får du beskjed
-              når neste er klart.
+            <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">
+              Ingen nye arrangementer er lagt ut akkurat nå. Følg oss på{" "}
+              <a href={SITE.social.instagram} className="text-foreground underline">
+                Instagram
+              </a>
+              , så får du vite om det neste.
             </p>
           )}
-          <a
-            href={`${WIX}/event-list`}
-            className="mt-6 inline-flex items-center gap-1.5 text-xs tracking-[0.18em] uppercase text-primary hover:underline"
-          >
-            Se alle arrangementer <ArrowRight className="size-3" />
-          </a>
-        </div>
-      </section>
-
-      {/* Også på Østgaard: korte innganger. Ankrene brukes av gamle adresser. */}
-      <section className="mx-auto grid max-w-6xl gap-6 px-5 py-16 md:grid-cols-2 lg:py-24">
-        <div id="fru-ostgaard" className="scroll-mt-20 border bg-card">
-          <div className="relative aspect-[16/10] overflow-hidden">
-            <Image
-              src="/images/landing/fru-ostgaard.jpg"
-              alt="Egenproduserte varer i butikken hos Fru Østgaard"
-              fill
-              className="object-cover"
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
-          </div>
-          <div className="p-8">
-            <Eyebrow>Fru Østgaard</Eyebrow>
-            <h2 className="mt-2 font-serif text-[1.45rem] font-normal">Afternoon tea og gårdsbutikk</h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Afternoon tea og egenproduserte varer fra gården og nærområdet.
-              Grupper på 15 eller flere kan bestille afternoon tea på forhånd.
-            </p>
-            <a
-              href={`${WIX}/event-list`}
-              className="mt-5 inline-flex items-center gap-1.5 text-xs tracking-[0.18em] uppercase text-primary hover:underline"
-            >
-              Book afternoon tea <ArrowRight className="size-3" />
-            </a>
-          </div>
-        </div>
-        <div id="utstillinger" className="scroll-mt-20 border bg-card">
-          <div className="relative aspect-[16/10] overflow-hidden">
-            <Image
-              src="/images/landing/galleri.jpg"
-              alt="Kunstutstilling på steinveggene i Gildehallen"
-              fill
-              className="object-cover"
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
-          </div>
-          <div className="p-8">
-            <Eyebrow>Utstillinger</Eyebrow>
-            <h2 className="mt-2 font-serif text-[1.45rem] font-normal">Lille Martine på Østgaard</h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Flere ganger i året fylles Gildehallen med separatutstillinger, i
-              samarbeid med Galleri Lille Martine.
-            </p>
-            <a
-              href="https://www.gallerilillemartine.no/utstillinger"
-              className="mt-5 inline-flex items-center gap-1.5 text-xs tracking-[0.18em] uppercase text-primary hover:underline"
-            >
-              Se utstillingsprogrammet <ArrowRight className="size-3" />
-            </a>
-          </div>
         </div>
       </section>
 
