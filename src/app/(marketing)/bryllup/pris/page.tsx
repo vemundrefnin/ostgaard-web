@@ -46,7 +46,6 @@ const WINE_PER_PERSON: number | null = null;
 const MORE = [
   { title: "Lokalene", text: "Gildehallen og Låvetoppen", href: "/lokaler", image: "/images/landing/gildehallen-dekket.jpg", alt: "Gildehallen dekket til bryllupsmiddag med lysslynger i taket" },
   { title: "Utevielse", text: "Paviljongen ved dammen", href: "/utevielse", image: "/images/landing/paviljong-hage.jpg", alt: "Paviljongen ved dammen, sett fra plenen under trærne" },
-  { title: "Intimt bryllup", text: "For de nærmeste, 20 til 45 gjester", href: "/bryllup/intimt", image: "/images/landing/brud-bukett.jpg", alt: "Brud med bukett i hagen på Østgaard" },
 ];
 
 const CHEVRON = "size-5 text-primary transition-transform group-open:rotate-180";
@@ -100,13 +99,6 @@ export default function PrisPage() {
           <ul className="mt-5 space-y-1.5 text-[0.82rem] leading-relaxed text-muted-foreground">
             <li>Gjelder tre retters middag, og kan oppgraderes til 4, 5 eller 6 retter eller grillmeny.</li>
             <li>Barn til og med 10 år betaler halv pris.</li>
-            <li>
-              Mindre bryllup? Se{" "}
-              <Link href="/bryllup/intimt" className="text-primary hover:underline">
-                intimt bryllup
-              </Link>
-              .
-            </li>
           </ul>
         </section>
 

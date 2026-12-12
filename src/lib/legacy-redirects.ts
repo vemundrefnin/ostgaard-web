@@ -29,6 +29,9 @@ export const LEGACY_REDIRECTS: Redirect[] = [
   // samme sti; radene står for kontraktens skyld og filtreres bort av
   // activeRedirects() så de ikke blir en evig løkke.
   { source: "/bryllup", destination: "/bryllup", permanent: true },
+  // /bryllup/intimt fantes på den nye siden fram til desember 2026, men ble
+  // fjernet fordi Østgaard satser på større bryllup.
+  { source: "/bryllup/intimt", destination: "/bryllup", permanent: true },
   { source: "/lokaler", destination: "/lokaler", permanent: true },
   { source: "/kopi-av-lokaler", destination: "/lokaler", permanent: true },
   { source: "/kopi-av-lokaler-1", destination: "/lokaler", permanent: true },

@@ -143,14 +143,6 @@ export const PAGES: SitePage[] = [
     section: "Bryllup",
   },
   {
-    path: "/bryllup/intimt",
-    title: "Intimt bryllup på Østgaard",
-    description: "Bryllup for 20–45 gjester i historiske omgivelser.",
-    changeFrequency: "monthly",
-    priority: 0.7,
-    section: "Bryllup",
-  },
-  {
     path: "/utevielse",
     title: "Utevielse ved dammen på Østgaard",
     description: "Slik blir dere viet utendørs, og hva som skjer hvis det regner.",
