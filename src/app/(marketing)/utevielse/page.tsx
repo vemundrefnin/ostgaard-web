@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { VenueGallery, type GalleryImage } from "@/components/venue-gallery";
 
 /**
- * Utevielse — utvidet fra ren salgsside til praktisk guide.
- * Begrunnelse (rapporten «Bryllupsmarkedet i tall» + konkurrentanalyse,
- * aug 2026): borgerlig vigsel er nå den vanligste vigselsformen i Norge
- * (~10 000/år), og ingen konkurrent i regionen forklarer *hvordan* man
- * faktisk får til en vielse utenfor kirken — alle skriver bare «vielse hos
- * oss». Guideinnhold ranker i søk der salgssider ikke gjør det.
+ * Utevielse ved paviljongen. Toppbilde, et galleri man sveiper gjennom, fakta,
+ * hva tillegget gir, og en kort guide som rader man trykker åpne. Utevielsen
+ * er et tillegg til bryllupspakken, prisen står på /bryllup/pris.
  */
 
 export const metadata: Metadata = {
@@ -18,137 +16,172 @@ export const metadata: Metadata = {
     "Bli viet i paviljongen ved dammen på Østgaard, og få festen samme sted. Praktisk guide til utendørs vielse: prøvingsattest, valg av vigsler og plan B for vær.",
 };
 
+/** Alle bildene er tatt av Helena Christerdotter, unntatt der det står noe annet. */
+const GALLERY: GalleryImage[] = [
+  { src: "/images/landing/lokaler/paviljongen-12.jpg", alt: "Stoler satt ut til vielse foran paviljongen ved dammen" },
+  { src: "/images/landing/lokaler/paviljongen-10.jpg", alt: "Vielse i paviljongen ved dammen" },
+  { src: "/images/landing/lokaler/paviljongen-09.jpg", alt: "Utevielse ved paviljongen med gjester på plenen" },
+  { src: "/images/landing/lokaler/paviljongen-14.jpg", alt: "Brudeparet kysser ved paviljongen", position: "50% 25%" }, // Birthe Havnes
+  { src: "/images/landing/lokaler/paviljongen-15.jpg", alt: "Brudeparet ved dammen om høsten", position: "50% 25%" }, // Helene Nøkland Lund
+  { src: "/images/landing/lokaler/paviljongen-11.jpg", alt: "Utevielse ved dammen sett ovenfra" },
+];
 
 const FACTS = [
-  { label: "Sted", value: "Paviljongen i parken, med dammen som bakteppe" },
-  { label: "Kapasitet", value: "Opptil 200 gjester" },
-  { label: "Vigsler", value: "Dere velger deres egen" },
+  { label: "Sted", value: "Paviljongen ved dammen" },
+  { label: "Gjester", value: "Inntil 200" },
+  { label: "Vigsler", value: "Dere velger selv" },
 ];
 
 const INCLUDED = [
   "Lydanlegg og mikrofon",
-  "Stoloppsett ved paviljongen",
-  "Store paraplyer i tilfelle regn",
+  "Stoler satt opp ved paviljongen",
+  "Store parasoller i tilfelle regn",
+  "Mulighet for vielse innendørs ved dårlig vær",
 ];
 
 const GUIDE = [
   {
     title: "Ordne prøvingsattest",
-    text: "Alle som skal gifte seg søker om prøvingsattest hos Skatteetaten. Det gjøres digitalt og er gratis. Attesten er gyldig i fire måneder, så søk når det nærmer seg, ikke året før.",
+    text: "Søk hos Skatteetaten, digitalt og gratis. Attesten gjelder i fire måneder, så søk når det nærmer seg.",
   },
   {
     title: "Velg vigsleren deres",
-    text: "Ved dammen bestemmer dere selv hvem som vier dere: en humanistisk vigsler fra Human-Etisk Forbund, en prest, eller en annen godkjent vigsler. De kommer til gården, og vi deler gjerne erfaringer med vigslere andre par har brukt.",
+    text: "Humanistisk vigsler, prest eller en annen godkjent vigsler. Vi deler gjerne erfaringer fra andre par.",
   },
   {
     title: "Vi ordner det praktiske",
-    text: "Stoler, lydanlegg og mikrofon står klart når dere kommer. Musikk under inngangen? Det spiller vi av. Dere trenger bare å avtale tidspunktet med vigsleren. De fleste legger vielsen tidlig på ettermiddagen.",
+    text: "Stoler, lydanlegg og mikrofon står klart. Musikken til inngangen spiller vi av.",
   },
   {
-    title: "Plan B ligger alltid klar",
-    text: "Norsk sommer er norsk sommer. Store paraplyer står klare ved paviljongen, og på visningen legger vi en konkret værplan sammen med dere, slik at en regnbyge aldri blir mer enn en fotogen detalj.",
+    title: "Plan B ligger klar",
+    text: "Store parasoller står ved paviljongen, og vielsen kan flyttes innendørs. Værplanen lager vi sammen på visningen.",
   },
 ];
 
 export default function UtevielsePage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-14">
-      <p className="font-serif text-xs tracking-[0.3em] uppercase text-primary">
-        Utevielse
-      </p>
-      <h1 className="mt-2 max-w-3xl font-serif text-4xl leading-tight font-medium sm:text-5xl">
-        Vielsen og festen på samme sted
-      </h1>
-      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-        Utendørs vielse er blitt den vanligste måten å gifte seg på i Norge,
-        og over halvparten av brudeparene våre vier seg her på gården, de
-        fleste i paviljongen ved dammen. Etterpå går gjestene rett fra
-        seremonien til aperitiffen. Ingen kortesje, ingen venting.
-      </p>
-
-      <div className="mt-10 grid gap-10 lg:grid-cols-2">
-        <div className="relative aspect-[4/3] overflow-hidden border">
-          <Image
-            src="/images/landing/utevielse.jpg"
-            alt="Utevielse i paviljongen ved dammen på Østgaard"
-            fill
-            className="object-cover"
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            priority
-          />
+    <main>
+      {/* Toppen: samme stil som /bryllup, /bryllup/pris og /lokaler */}
+      <section className="relative flex min-h-[56svh] items-end overflow-hidden text-cream lg:min-h-[64svh]">
+        <Image
+          src="/images/landing/utevielse.jpg"
+          alt="Utevielse i paviljongen ved dammen med gjestene på plenen"
+          fill
+          priority
+          className="object-cover"
+          sizes="100vw"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, hsl(80 14% 9% / .3), hsl(80 14% 9% / .15) 30%, hsl(80 14% 9% / .7) 60%, hsl(80 14% 9% / .94))",
+          }}
+        />
+        {/* Bildet er lyst, så teksten får en svak skygge for å være lett å lese */}
+        <div className="relative mx-auto w-full max-w-6xl px-5 pt-24 pb-8 [text-shadow:0_1px_10px_hsl(80_14%_9%/.7)]">
+          <p className="text-[0.62rem] tracking-[0.3em] uppercase text-[hsl(38_55%_74%)]">Utevielse</p>
+          <h1 className="mt-2.5 max-w-3xl font-serif text-[clamp(1.9rem,1.2rem+3vw,4rem)] leading-[1.12] font-normal">
+            Vielsen og festen på samme sted
+          </h1>
+          <p className="mt-3 max-w-xl text-[0.85rem] leading-relaxed text-cream/85 lg:text-[0.95rem]">
+            Over halvparten av brudeparene våre vier seg her på gården, de fleste
+            i paviljongen ved dammen. Etterpå går gjestene rett til aperitiffen.
+          </p>
         </div>
-        <div>
-          <dl className="space-y-3">
+      </section>
+
+      <div className="mx-auto max-w-3xl pt-6 pb-12 md:px-5 lg:pt-12">
+        <VenueGallery name="paviljongen" images={GALLERY} />
+
+        <div className="px-5 md:px-0">
+          <dl className="mt-7 flex flex-wrap gap-x-7 gap-y-3 text-[0.88rem]">
             {FACTS.map((f) => (
-              <div key={f.label} className="border-b pb-3">
-                <dt className="text-xs tracking-[0.2em] uppercase text-muted-foreground">
-                  {f.label}
-                </dt>
-                <dd className="mt-1 text-sm sm:text-base">{f.value}</dd>
+              <div key={f.label} className="flex flex-col">
+                <dt className="text-[0.58rem] tracking-[0.2em] uppercase text-muted-foreground">{f.label}</dt>
+                <dd>{f.value}</dd>
               </div>
             ))}
           </dl>
-          <h2 className="mt-6 font-serif text-lg">Inkludert</h2>
-          <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-muted-foreground">
+
+          <h2 className="mt-8 font-serif text-[1.25rem] leading-tight font-normal">
+            Tillegg til bryllupspakken
+          </h2>
+          <ul className="mt-3 space-y-1.5 text-[0.88rem] leading-relaxed text-muted-foreground">
             {INCLUDED.map((item) => (
-              <li key={item} className="flex gap-2">
-                <span aria-hidden className="text-primary">
-                  –
-                </span>
+              <li key={item} className="flex gap-2.5">
+                <span aria-hidden className="mt-[0.6em] size-1 shrink-0 rounded-full bg-primary" />
                 {item}
               </li>
             ))}
           </ul>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a
-              href="/visning"
-              className="inline-flex items-center gap-2 border border-primary bg-primary px-6 py-3 text-xs tracking-[0.2em] uppercase text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              Book en visning <ArrowRight className="size-3.5" />
-            </a>
-            <Link
-              href="/lokaler"
-              className="inline-flex items-center border border-primary px-6 py-3 text-xs tracking-[0.2em] uppercase text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-            >
-              Se lokalene til festen
-            </Link>
+
+          {/* Guiden som rader man trykker åpne. Den første er åpen. */}
+          <p className="mt-10 text-[0.62rem] tracking-[0.3em] uppercase text-primary">Slik gjør dere det</p>
+          <div className="mt-3 border-t">
+            {GUIDE.map((step, i) => (
+              <details key={step.title} className="group border-b" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 [&::-webkit-details-marker]:hidden">
+                  <h3 className="font-serif text-[1.15rem] leading-tight font-normal">
+                    <span className="mr-3 text-primary/75">{i + 1}</span>
+                    {step.title}
+                  </h3>
+                  <ChevronDown
+                    aria-hidden
+                    className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180"
+                  />
+                </summary>
+                <p className="pb-4 text-[0.88rem] leading-relaxed text-muted-foreground">{step.text}</p>
+              </details>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Guiden — det ingen andre lokaler forklarer */}
-      <section className="mt-16 border-t pt-12">
-        <p className="font-serif text-xs tracking-[0.3em] uppercase text-primary">
-          Guide
-        </p>
-        <h2 className="mt-2 max-w-2xl font-serif text-3xl font-medium">
-          Slik blir dere viet ved dammen
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Å gifte seg utenfor kirke og rådhus er enklere enn mange tror. Det
-          er fire ting som må på plass, og to av dem ordner vi.
-        </p>
-        <ol className="mt-9 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          {GUIDE.map((step, i) => (
-            <li key={step.title} className="flex gap-5">
-              <span className="font-serif text-3xl text-primary/60">{i + 1}</span>
-              <div>
-                <h3 className="font-serif text-lg">{step.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {step.text}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-9 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Lurer dere på hva en hel dag med vielse og fest koster?{" "}
-          <Link href="/bryllup/pris" className="text-primary hover:underline">
-            Her er hva som avgjør prisen
-          </Link>
-          , og hvordan dere får et konkret tall for akkurat deres dag.
-        </p>
+      {/* Neste steg, oppå et bilde av vielsen ved dammen */}
+      <section className="relative overflow-hidden text-center text-cream">
+        <Image
+          src="/images/landing/lokaler/paviljongen-11.jpg"
+          alt="Utevielse ved dammen sett ovenfra"
+          fill
+          className="object-cover"
+          sizes="100vw"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(to bottom, hsl(80 14% 9% / .6), hsl(80 14% 9% / .88))" }}
+        />
+        <div className="relative mx-auto max-w-2xl px-5 py-16 lg:py-24">
+          <p className="text-[0.62rem] tracking-[0.3em] uppercase text-[hsl(38_55%_74%)]">Neste steg</p>
+          <h2 className="mt-2.5 font-serif text-[clamp(1.55rem,1.1rem+2.2vw,3.1rem)] leading-[1.14] font-normal">
+            Se paviljongen selv
+          </h2>
+          <p className="mt-3 text-[0.95rem] leading-relaxed text-cream/85">
+            Vi viser dere rundt. Kostnadsfritt og uforpliktende.
+          </p>
+          <a
+            href="/visning"
+            data-cta="Book visning (utevielse)"
+            className="mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 border border-primary bg-primary px-[22px] text-[0.66rem] tracking-[0.22em] uppercase text-primary-foreground transition-colors hover:bg-primary/85"
+          >
+            Book gratis visning
+          </a>
+          <div>
+            <Link
+              href="/bryllup/pris"
+              className="mt-4 inline-flex items-center gap-1.5 text-[0.66rem] tracking-[0.2em] uppercase text-[hsl(38_55%_74%)] hover:underline"
+            >
+              Hva koster utevielse? <ArrowRight className="size-3" />
+            </Link>
+          </div>
+        </div>
       </section>
+
+      <p className="mx-auto max-w-3xl px-5 py-4 text-xs text-muted-foreground">
+        Foto: Helena Christerdotter, Birthe Havnes og Helene Nøkland Lund
+      </p>
     </main>
   );
 }
