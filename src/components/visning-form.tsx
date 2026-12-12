@@ -43,9 +43,14 @@ export function VisningForm() {
   // forhåndsvelger typen. Settes rett på select-elementet i nettleseren,
   // så siden kan prerendres statisk med skjemaet i HTML-en.
   const typeRef = useRef<HTMLSelectElement>(null);
+  // Bryllup planlegges gjerne år i forveien, så der spør vi bare om året.
+  const [eventType, setEventType] = useState("BRYLLUP");
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("type") ?? "";
-    if (typeRef.current && TYPES.some((t) => t.value === wanted)) typeRef.current.value = wanted;
+    if (typeRef.current && TYPES.some((t) => t.value === wanted)) {
+      typeRef.current.value = wanted;
+      setEventType(wanted);
+    }
   }, []);
   const page = usePathname();
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -128,7 +133,14 @@ export function VisningForm() {
           <label htmlFor="eventType" className={label}>
             Hva skal feires?
           </label>
-          <select id="eventType" name="eventType" ref={typeRef} defaultValue="BRYLLUP" className={input}>
+          <select
+            id="eventType"
+            name="eventType"
+            ref={typeRef}
+            defaultValue="BRYLLUP"
+            onChange={(e) => setEventType(e.target.value)}
+            className={input}
+          >
             {TYPES.map((t) => (
               <option key={t.value} value={t.value}>
                 {t.label}
@@ -138,7 +150,7 @@ export function VisningForm() {
         </div>
         <div>
           <label htmlFor="period" className={label}>
-            Når? (dato eller for eksempel «juni 2027»)
+            {eventType === "BRYLLUP" ? "Når? (gjerne årstall)" : "Når? (dato eller for eksempel «juni 2027»)"}
           </label>
           <input id="period" name="period" placeholder="Gjerne omtrentlig" className={input} />
         </div>
