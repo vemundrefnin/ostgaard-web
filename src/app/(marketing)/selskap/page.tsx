@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { ApneFraLenke } from "@/components/apne-fra-lenke";
 import { EVENTS } from "@/lib/landing/arrangementer";
 
 /**
@@ -10,7 +11,8 @@ import { EVENTS } from "@/lib/landing/arrangementer";
  * toppbildet på forsiden («Vi arrangerer også») lenker hit, og hvert stikkord
  * der lenker rett til sin seksjon (#kurs, #julebord osv.). Seksjonsnavnene
  * står i src/lib/landing/arrangementer.ts, så båndet og siden alltid henger
- * sammen.
+ * sammen. Anledningene er nedtrekkslister som alle er lukket til man trykker,
+ * eller kommer inn via en lenke som /selskap#julebord.
  */
 
 export const metadata: Metadata = {
@@ -23,6 +25,23 @@ const H2 = "font-serif text-[clamp(1.45rem,1.1rem+1.8vw,2.4rem)] leading-[1.15] 
 const BTN =
   "inline-flex min-h-[46px] items-center justify-center gap-2 border border-primary bg-primary px-[22px] text-[0.66rem] tracking-[0.22em] uppercase text-primary-foreground transition-colors hover:bg-primary/85";
 const LINK = "inline-flex items-center gap-1.5 text-[0.66rem] tracking-[0.2em] uppercase text-primary hover:underline";
+
+/** Ett bilde per anledning, valgt av Kirstine. `position` sier hvilken del av bildet
+ * som vises i den brede rammen (vannrett %, loddrett %). */
+const IMAGES: Record<string, { src: string; alt: string; position: string }> = {
+  kurs: { src: "/images/landing/selskap/kurs.jpg", alt: "Fullsatt kurs i Låvetoppen med presentasjon på lerretet", position: "50% 53%" }, // Østgaard
+  sommerfest: { src: "/images/landing/selskap/sommerfest-cowboy.jpg", alt: "Gjest med cowboyhatt springer over plenen foran låven", position: "50% 32%" }, // Sara Kiserud
+  julebord: { src: "/images/landing/selskap/julebord.jpg", alt: "Fullt lokale med runde bord og lysslynger i Gildehallen", position: "50% 50%" }, // Sara Kiserud
+  jubileum: { src: "/images/landing/selskap/jubileum.jpg", alt: "Etasjefat med kaker, blomster og levende lys", position: "50% 50%" }, // Birthe Havnes
+  konfirmasjon: { src: "/images/landing/selskap/konfirmasjon.jpg", alt: "Langbord dekket med blomster og grønne servietter i Kurommet", position: "50% 47%" }, // Østgaard
+  minnestund: { src: "/images/landing/selskap/minnestund.jpg", alt: "Dekket bord med lys og blomster i Gildehallen", position: "50% 56%" }, // Sara Kiserud
+  annet: { src: "/images/landing/selskap/annet.jpg", alt: "Bord med store blomsterdekorasjoner og kaffekopper", position: "50% 72%" }, // Birthe Havnes
+};
+
+/** Det som står i tillegg til teksten i en anledning, som prikkpunkter. */
+const EXTRAS: Record<string, string[]> = {
+  kurs: ["Prosjektor, lerret, trådløst nett og mye mer"],
+};
 
 const ROOMS = [
   { name: "Gildehallen", capacity: "opptil 130 gjester" },
@@ -65,58 +84,60 @@ export default function SelskapPage() {
         </div>
       </section>
 
-      {/* Snarveier til hver seksjon */}
-      <nav aria-label="Arrangementer" className="border-b bg-secondary">
-        <ul className="mx-auto flex max-w-6xl flex-wrap gap-1.5 px-5 py-3.5">
-          {EVENTS.map((e) => (
-            <li key={e.id}>
-              <a
-                href={`#${e.id}`}
-                className="inline-block border px-2.5 py-1 text-[0.7rem] text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
-              >
-                {e.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {/* Arrangementene */}
-      <div className="mx-auto max-w-6xl px-5">
-        {EVENTS.map((e, i) => (
-          <section
-            key={e.id}
-            id={e.id}
-            className={`scroll-mt-20 py-12 lg:py-16 ${i > 0 ? "border-t" : ""}`}
-          >
-            <div className="grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
-              <div>
-                {e.season && (
-                  <p className="text-[0.62rem] tracking-[0.3em] uppercase text-primary">{e.season}</p>
-                )}
-                <h2 className={`mt-2 ${H2}`}>{e.title}</h2>
-              </div>
-              <div>
-                <p className="text-[0.95rem] leading-relaxed text-muted-foreground">{e.text}</p>
-                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+      {/* Anledningene som nedtrekkslister, alle lukket. #kurs, #julebord osv. åpner riktig liste. */}
+      <ApneFraLenke />
+      <section className="mx-auto max-w-3xl px-5 pt-10 pb-12 lg:pt-16">
+        <p className="text-[0.62rem] tracking-[0.3em] uppercase text-primary">Hva skal dere feire?</p>
+        <h2 className={`mt-2 ${H2}`}>Velg anledning</h2>
+        <div className="mt-4 border-t">
+          {EVENTS.map((e) => {
+            const img = IMAGES[e.id];
+            return (
+              <details key={e.id} id={e.id} className="group scroll-mt-20 border-b">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 [&::-webkit-details-marker]:hidden">
+                  <span className="font-serif text-[1.2rem] lg:text-[1.4rem]">{e.title}</span>
+                  <ChevronDown className="size-4 shrink-0 text-primary transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="pb-6">
+                  {img && (
+                    <div className="relative aspect-[16/9] overflow-hidden">
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        fill
+                        className="object-cover"
+                        style={{ objectPosition: img.position }}
+                        sizes="(min-width: 768px) 720px, 100vw"
+                      />
+                    </div>
+                  )}
+                  {e.season && (
+                    <p className="mt-4 text-[0.62rem] tracking-[0.3em] uppercase text-primary">{e.season}</p>
+                  )}
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">{e.text}</p>
+                  {EXTRAS[e.id] && (
+                    <ul className="mt-3 space-y-1 text-[0.95rem] text-muted-foreground">
+                      {EXTRAS[e.id].map((x) => (
+                        <li key={x} className="flex gap-2.5">
+                          <span aria-hidden className="mt-[0.6em] size-[5px] shrink-0 rounded-full bg-primary" />
+                          {x}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <a
                     href={`/visning?type=${e.formType}`}
-                    className={BTN}
+                    className={`mt-4 ${BTN}`}
                     data-cta={`Selskap: forespørsel ${e.label}`}
                   >
                     Send forespørsel
                   </a>
-                  {e.id === "kurs" && (
-                    <a href={SITE.booking.bedrift} className={LINK}>
-                      Se bedriftspakkene <ArrowRight className="size-3" />
-                    </a>
-                  )}
                 </div>
-              </div>
-            </div>
-          </section>
-        ))}
-      </div>
+              </details>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Lokalene */}
       <section className="border-t bg-secondary">
@@ -150,8 +171,8 @@ export default function SelskapPage() {
       <section className="mx-auto max-w-3xl px-5 py-16 text-center">
         <h2 className={H2}>Fortell oss hva dere planlegger</h2>
         <p className="mx-auto mt-3 max-w-xl text-[0.95rem] leading-relaxed text-muted-foreground">
-          Vi svarer innen én virkedag med forslag til lokale, meny og pris. Dere kan
-          også ringe oss på{" "}
+          Vi svarer så fort vi kan med forslag til lokale, meny og pris. Haster det,
+          eller vil dere heller snakke med oss, ring{" "}
           <a href={SITE.phoneHref} className="text-foreground underline">
             {SITE.phone}
           </a>
@@ -162,7 +183,7 @@ export default function SelskapPage() {
         </a>
       </section>
 
-      <p className="mx-auto max-w-6xl px-5 py-4 text-xs text-muted-foreground">Foto øverst: Æva Studio</p>
+      <p className="mx-auto max-w-6xl px-5 py-4 text-xs text-muted-foreground">Foto: Æva Studio, Birthe Havnes og Sara Kiserud</p>
     </main>
   );
 }

@@ -82,7 +82,7 @@ export function VisningForm() {
       <div className="border bg-secondary/40 px-6 py-8" role="status">
         <p className="font-serif text-2xl">Takk, vi har fått henvendelsen deres.</p>
         <p className="mt-2 text-sm text-muted-foreground">
-          Vi svarer innen én virkedag med forslag til tidspunkt for visning. Haster det, ring oss
+          Vi svarer så fort vi kan med forslag til tidspunkt for visning. Haster det, ring oss
           på{" "}
           <a href={SITE.phoneHref} className="underline">
             {SITE.phone}
@@ -197,7 +197,7 @@ export function VisningForm() {
         >
           {state === "sending" ? "Sender …" : "Send forespørsel om visning"}
         </button>
-        <p className="text-xs text-muted-foreground">Uforpliktende og kostnadsfritt. Vi svarer innen én virkedag.</p>
+        <p className="text-xs text-muted-foreground">Uforpliktende og kostnadsfritt. Vi svarer så fort vi kan.</p>
       </div>
     </form>
   );

@@ -92,7 +92,7 @@ export const PAGES: SitePage[] = [
     path: "/visning",
     title: "Book visning på Østgaard",
     description:
-      "Kom og se lokalene, hagen og vielsesplassen. Uforpliktende og kostnadsfri visning, svar innen én virkedag.",
+      "Kom og se lokalene, hagen og vielsesplassen. Uforpliktende og kostnadsfri visning, vi svarer så fort vi kan.",
     changeFrequency: "yearly",
     priority: 0.9,
     section: "Hovedsider",

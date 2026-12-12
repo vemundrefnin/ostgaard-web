@@ -39,7 +39,7 @@ export const OCCASIONS: Occasion[] = [
     key: "jubileum",
     title: "Jubileum og bursdag",
     season: null,
-    text: "Rund dag som fortjener rammer? Vi dekker alt fra små selskap hos Fru Østgaard til 150 gjester i Låvetoppen.",
+    text: "En rund dag fortjener å feires ordentlig. Vi dekker alt fra små selskap hos Fru Østgaard til 150 gjester i Låvetoppen.",
   },
   {
     key: "minnestund",
@@ -51,19 +51,19 @@ export const OCCASIONS: Occasion[] = [
     key: "julebord",
     title: "Julebord",
     season: "Desember er vår travleste måned",
-    text: "Julebord i 1600-tallssalen med lysslynger, tregangers og plass til hele avdelingen. Book tidlig, desemberlørdagene går først.",
+    text: "Julebord i 1600-tallssalen med lysslynger, julebuffet eller tregangers og plass til hele avdelingen. Book tidlig, desemberlørdagene går først.",
   },
   {
     key: "sommerfest",
     title: "Sommerfest",
-    season: "Juni–august",
-    text: "Grill og lange bord i hagen, vikingfest i Gildehallen eller begge deler. Uteområdene tåler både sol og en byge.",
+    season: "Juni til august",
+    text: "Grill og lange bord i hagen, cowboyfest i Gildehallen eller begge deler. Uteområdene tåler både sol og en byge.",
   },
   {
     key: "kurs",
     title: "Kurs og konferanse",
     season: "Fem minutter fra E6",
-    text: "Dagslys, plass til gruppearbeid og lunsj i hagen når været tillater. Vi har avtaler med lokale hoteller, taxi og buss.",
+    text: "Heldagskurs og konferanser med dagslys, god mat og lunsj i hagen når været tillater. Vi sender dere pakkene våre på forespørsel, og har avtaler med lokale hoteller, taxi og buss.",
   },
 ];
 
@@ -107,7 +107,7 @@ function targetYear(season: SeasonKey, now: Date): number {
 const BAND: Record<SeasonKey, (year: number) => SeasonBand> = {
   julebord: (y) => ({
     eyebrow: `Julebord ${y}`,
-    text: "Gildehallen med lysslynger, tregangers og plass til hele avdelingen. Desemberlørdagene går først.",
+    text: "Gildehallen med lysslynger, julebuffet eller tregangers og plass til hele avdelingen. Desemberlørdagene går først.",
     cta: "Book julebord",
     href: "/selskap#julebord",
   }),
@@ -119,7 +119,7 @@ const BAND: Record<SeasonKey, (year: number) => SeasonBand> = {
   }),
   sommerfest: (y) => ({
     eyebrow: `Sommerfest ${y}`,
-    text: "Grill og lange bord i hagen, eller vikingfest i Gildehallen. Fem minutter fra E6.",
+    text: "Grill og lange bord i hagen, eller cowboyfest i Gildehallen. Fem minutter fra E6.",
     cta: "Planlegg sommerfesten",
     href: "/selskap#sommerfest",
   }),

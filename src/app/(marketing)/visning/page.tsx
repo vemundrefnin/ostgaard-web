@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Book visning på Østgaard",
   description:
-    "Kom og se lokalene, hagen og vielsesplassen med egne øyne. Visningen er uforpliktende og kostnadsfri, og vi svarer innen én virkedag.",
+    "Kom og se lokalene, hagen og vielsesplassen med egne øyne. Visningen er uforpliktende og kostnadsfri, og vi svarer så fort vi kan.",
 };
 
 /**
@@ -33,7 +33,7 @@ export default function VisningPage() {
           <ol className="mt-8 space-y-4 text-sm">
             {[
               ["Send skjemaet", "Vi trenger bare navn, e-post og en omtrentlig dato."],
-              ["Vi svarer innen én virkedag", "Dere får forslag til tidspunkt, gjerne en ettermiddag eller lørdag."],
+              ["Vi svarer så fort vi kan", "Dere får forslag til tidspunkt, gjerne en ettermiddag eller lørdag."],
               ["Møt oss på gården", "Nina og Lars tar imot, og dere kan stille alle spørsmål dere har."],
             ].map(([h, t], i) => (
               <li key={h} className="flex gap-4">
