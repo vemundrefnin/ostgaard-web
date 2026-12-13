@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Image, { getImageProps } from "next/image";
+import { GLITTER_POINTS } from "./glitter-points";
 
 /**
  * Bildene som bytter seg i toppen av forsiden. Telefon og PC har hver sin
@@ -41,6 +42,30 @@ const DESKTOP: Slide[] = [
   { src: "/images/landing/lavetoppen-lysekroner.jpg", alt: "Lysekroner og draperier i taket i Låvetoppen under festen" },
   { src: "/images/landing/lavetoppen-dekket.jpg", alt: "Låvetoppen dekket til bryllup med runde bord og blomster" },
 ];
+
+/**
+ * Lysslyngene i Gildehallen-bildet glitrer svakt. Boksen har bildets format og
+ * dekker toppen på samme måte som bildet (object-cover), så punktene treffer
+ * lysene. Tidene regnes ut fra rekkefølgen, så server og nettleser er enige.
+ */
+function Glitter() {
+  return (
+    <div aria-hidden className="hero-glitter">
+      <div className="hero-glitter-box">
+        {GLITTER_POINTS.map(([x, y, light], i) => {
+          const style = {
+            left: `${x}%`,
+            top: `${y}%`,
+            scale: (0.5 + ((light - 170) / 85) * 0.7).toFixed(2),
+            "--glitter-dur": `${(2.4 + ((i * 37) % 30) / 10).toFixed(1)}s`,
+            "--glitter-delay": `-${(((i * 53) % 50) / 10).toFixed(1)}s`,
+          } as CSSProperties;
+          return <span key={i} style={style} />;
+        })}
+      </div>
+    </div>
+  );
+}
 
 /** Første bilde: telefon og PC får hvert sitt, i samme element, uten dobbel lasting. */
 function FirstSlide() {
@@ -108,7 +133,10 @@ export function HeroSlides() {
             }`}
           >
             {i === 0 ? (
-              <FirstSlide />
+              <>
+                <FirstSlide />
+                <Glitter />
+              </>
             ) : (
               <>
                 {/* Skjult rekke har display:none, så de bildene lastes ikke. */}

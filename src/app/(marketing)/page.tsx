@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { SITE } from "@/lib/site";
 import { ArrowRight } from "lucide-react";
 import { HeroSlides } from "@/components/landing/hero-slides";
 import { Reviews, type Review } from "@/components/landing/reviews";
@@ -216,9 +215,6 @@ export default async function LandingPage() {
             </a>
           ))}
         </div>
-        <a href="/bryllup" className={`mt-8 ${LINK}`}>
-          Les mer om bryllup på Østgaard <ArrowRight className="size-3" />
-        </a>
       </section>
 
       {/* Planen — tre steg fra visning til bryllupsdag */}
@@ -278,51 +274,44 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      {/* Kommende arrangementer — billetter kjøpes i dagens system */}
+      {/* Kommende arrangementer, billetter kjøpes i dagens system. Skjult når det
+          ikke ligger noen ute; da er lenkene i menyen og bunnen borte også. */}
+      {events.length > 0 && (
       <section id="arrangementer" className="scroll-mt-20 border-y bg-secondary">
         <div className="mx-auto max-w-6xl px-5 py-16 lg:py-24">
           <Eyebrow>Kommende arrangementer</Eyebrow>
           <h2 className={`mt-2 ${H2}`}>
             Det skjer på Østgaard
           </h2>
-          {events.length > 0 ? (
-            <div className="mt-6 border-t lg:mt-10">
-              {events.map((e) => {
-                const { day, month } = eventDay(e.start);
-                return (
-                  <div
-                    key={e.href + e.start}
-                    className="grid grid-cols-[54px_1fr] items-center gap-x-4 border-b py-4 lg:grid-cols-[64px_1fr_auto] lg:py-5"
-                  >
-                    <div className="border border-primary/50 py-1.5 text-center">
-                      <span className="block font-serif text-[1.5rem] leading-none text-primary lg:text-[1.8rem]">{day}</span>
-                      <span className="text-[0.55rem] tracking-[0.2em] uppercase text-muted-foreground">{month}</span>
-                    </div>
-                    <div>
-                      <p className="font-serif text-[1.1rem] leading-snug lg:text-[1.3rem]">{e.title}</p>
-                      <p className="mt-0.5 text-[0.78rem] text-muted-foreground">{formatEventWhen(e.start)}</p>
-                    </div>
-                    <a
-                      href={e.href}
-                      className="col-start-2 mt-1.5 inline-flex items-center gap-1.5 justify-self-start text-[0.6rem] tracking-[0.2em] uppercase text-primary hover:underline lg:col-start-3 lg:mt-0"
-                    >
-                      {e.action} <ArrowRight className="size-3" />
-                    </a>
+          <div className="mt-6 border-t lg:mt-10">
+            {events.map((e) => {
+              const { day, month } = eventDay(e.start);
+              return (
+                <div
+                  key={e.href + e.start}
+                  className="grid grid-cols-[54px_1fr] items-center gap-x-4 border-b py-4 lg:grid-cols-[64px_1fr_auto] lg:py-5"
+                >
+                  <div className="border border-primary/50 py-1.5 text-center">
+                    <span className="block font-serif text-[1.5rem] leading-none text-primary lg:text-[1.8rem]">{day}</span>
+                    <span className="text-[0.55rem] tracking-[0.2em] uppercase text-muted-foreground">{month}</span>
                   </div>
-                );
-              })}
-            </div>
-          ) : (
-            <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">
-              Ingen nye arrangementer er lagt ut akkurat nå. Følg oss på{" "}
-              <a href={SITE.social.instagram} className="text-foreground underline">
-                Instagram
-              </a>
-              , så får du vite om det neste.
-            </p>
-          )}
+                  <div>
+                    <p className="font-serif text-[1.1rem] leading-snug lg:text-[1.3rem]">{e.title}</p>
+                    <p className="mt-0.5 text-[0.78rem] text-muted-foreground">{formatEventWhen(e.start)}</p>
+                  </div>
+                  <a
+                    href={e.href}
+                    className="col-start-2 mt-1.5 inline-flex items-center gap-1.5 justify-self-start text-[0.6rem] tracking-[0.2em] uppercase text-primary hover:underline lg:col-start-3 lg:mt-0"
+                  >
+                    {e.action} <ArrowRight className="size-3" />
+                  </a>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
+      )}
 
       {/* Avsluttende CTA */}
       <section className="relative flex min-h-[64vh] items-center overflow-hidden text-cream">
