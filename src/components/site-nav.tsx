@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Phone, X } from "lucide-react";
@@ -163,8 +164,17 @@ export function SiteNav({ showEvents = true }: { showEvents?: boolean }) {
     <>
       <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <Link href="/" className="font-serif text-lg tracking-[0.35em] uppercase" onClick={() => setOpen(false)}>
-            Østgaard
+          {/* Samme håndskrevne logo som på forsiden, uten huset, så siden har én logo. */}
+          <Link href="/" className="block" onClick={() => setOpen(false)}>
+            <Image
+              src="/images/landing/logo-ostgaard-tekst.svg"
+              alt="Østgaard, til forsiden"
+              width={810}
+              height={272}
+              unoptimized
+              priority
+              className="h-8 w-auto md:h-9"
+            />
           </Link>
           <nav className="hidden items-center gap-4 xl:flex" aria-label="Hovedmeny">
             {links.map((item) => (
