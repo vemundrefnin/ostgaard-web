@@ -47,7 +47,7 @@ const ROOMS = [
   { name: "Gildehallen", capacity: "opptil 130 gjester" },
   { name: "Låvetoppen", capacity: "opptil 150 gjester" },
   { name: "Kurommet", capacity: "opptil 80 gjester" },
-  { name: "Fru Østgaard", capacity: "40 til 60 gjester" },
+  { name: "Fru Østgaard", capacity: "opptil 60 gjester" },
 ];
 
 export default function SelskapPage() {

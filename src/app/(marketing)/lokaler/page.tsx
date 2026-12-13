@@ -55,7 +55,7 @@ const VENUES: {
   },
   {
     name: "Fru Østgaard",
-    capacity: "40 til 60 gjester",
+    capacity: "Opptil 60 gjester",
     text: "Vårt lille spiskammer, for afternoon tea, minnestund og mindre selskaper.",
     outdoor: null,
     closes: null,
