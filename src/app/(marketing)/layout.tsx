@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { ArrowRight } from "lucide-react";
@@ -42,7 +43,14 @@ export default async function MarketingLayout({ children }: { children: ReactNod
         <div className="mx-auto max-w-6xl">
           {/* Østgaard og de to viktigste handlingene */}
           <div className="border-b px-5 py-6 sm:flex sm:items-center sm:justify-between sm:gap-8">
-            <p className="font-serif text-lg tracking-[0.3em] uppercase">Østgaard</p>
+            <Image
+              src="/images/landing/logo-ostgaard-tekst.svg"
+              alt="Østgaard"
+              width={810}
+              height={272}
+              unoptimized
+              className="h-10 w-auto"
+            />
             <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-0 sm:w-[420px]">
               <a
                 href={SITE.phoneHref}
