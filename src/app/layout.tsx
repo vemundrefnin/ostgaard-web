@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@/components/analytics";
@@ -21,6 +21,16 @@ const sans = Inter({
   weight: ["400", "500", "600"],
   display: "swap",
 });
+
+/*
+ * viewport-fit=cover gir oss env(safe-area-inset-*), som bunnlinjen på mobil
+ * bruker for å holde knappene unna de avrundede hjørnene på iPhone.
+ */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
