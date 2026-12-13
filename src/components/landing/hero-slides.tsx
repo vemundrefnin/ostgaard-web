@@ -38,8 +38,8 @@ const DESKTOP: Slide[] = [
   { src: "/images/landing/brudepar-bil.jpg", alt: "Brudepar ved en rød veteranbil på Østgaard" },
   { src: "/images/landing/paviljong-sommer.jpg", alt: "Paviljongen ved dammen en sommerdag" },
   { src: "/images/landing/gildehallen-gjester.jpg", alt: "Gjester som ler under talene i Gildehallen" },
-  { src: "/images/landing/brudepar-klem.jpg", alt: "Brudepar som klemmer hverandre i hagen på Østgaard" },
   { src: "/images/landing/lavetoppen-lysekroner.jpg", alt: "Lysekroner og draperier i taket i Låvetoppen under festen" },
+  { src: "/images/landing/brudepar-klem.jpg", alt: "Brudepar som klemmer hverandre i hagen på Østgaard" },
   { src: "/images/landing/lavetoppen-dekket.jpg", alt: "Låvetoppen dekket til bryllup med runde bord og blomster" },
 ];
 
