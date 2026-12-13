@@ -47,7 +47,7 @@ const ROOMS = [
   { name: "Gildehallen", capacity: "opptil 130 gjester" },
   { name: "Låvetoppen", capacity: "opptil 150 gjester" },
   { name: "Kurommet", capacity: "opptil 80 gjester" },
-  { name: "Fru Østgaard", capacity: "40 til 60 gjester" },
+  { name: "Fru Østgaard", capacity: "opptil 60 gjester" },
 ];
 
 export default function SelskapPage() {
@@ -90,6 +90,15 @@ export default function SelskapPage() {
         <p className="text-[0.62rem] tracking-[0.3em] uppercase text-primary">Hva skal dere feire?</p>
         <h2 className={`mt-2 ${H2}`}>Velg anledning</h2>
         <div className="mt-4 border-t">
+          {/* Bryllup øverst, som lenke videre til bryllupssidene i stedet for en liste. */}
+          <Link
+            href="/bryllup"
+            className="flex items-center justify-between gap-3 border-b py-4"
+            data-cta="Selskap: bryllup"
+          >
+            <span className="font-serif text-[1.2rem] lg:text-[1.4rem]">Bryllup</span>
+            <ArrowRight aria-hidden className="size-4 shrink-0 text-primary" />
+          </Link>
           {EVENTS.map((e) => {
             const img = IMAGES[e.id];
             return (
@@ -144,10 +153,11 @@ export default function SelskapPage() {
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20">
           <div>
             <p className="text-[0.62rem] tracking-[0.3em] uppercase text-primary">Lokalene</p>
-            <h2 className={`mt-2 ${H2}`}>Plass til opptil 150 gjester</h2>
+            <h2 className={`mt-2 ${H2}`}>Et lokale for hver anledning</h2>
             <p className="mt-3 text-[0.95rem] leading-relaxed text-muted-foreground">
               Vi finner lokalet som passer antallet og anledningen, og setter opp
-              bord, meny og program etter ønske.
+              bord, meny og program etter ønske. Lokalene kan bookes hver for seg
+              eller sammen, så det er plass til store følger også.
             </p>
             <Link href="/lokaler" className={`mt-5 ${LINK}`}>
               Se alle lokalene <ArrowRight className="size-3" />
