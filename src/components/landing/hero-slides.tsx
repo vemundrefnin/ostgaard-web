@@ -26,10 +26,9 @@ const PHONE: Slide[] = [
   GILDEHALLEN,
   { src: "/images/landing/brudepar-hage.jpg", alt: "Brudepar hånd i hånd på vei gjennom hagen på Østgaard" },
   { src: "/images/landing/paviljong-dammen.jpg", alt: "Hvit paviljong som speiler seg i dammen på Østgaard" },
-  { src: "/images/landing/hovedhuset-regnbue.jpg", alt: "Hovedhuset på Østgaard med regnbue over" },
-  { src: "/images/landing/brud-bukett.jpg", alt: "Brud med bukett i hagen på Østgaard" },
-  { src: "/images/landing/lavetoppen-bord.jpg", alt: "Dekket bord med blomster og lys i Låvetoppen" },
   { src: "/images/landing/brud-inngang-gildehallen.jpg", alt: "Brudeparet går inn i Gildehallen under lysslyngene" },
+  { src: "/images/landing/hovedhuset-regnbue.jpg", alt: "Hovedhuset på Østgaard med regnbue over" },
+  { src: "/images/landing/lavetoppen-bord.jpg", alt: "Dekket bord med blomster og lys i Låvetoppen" },
   { src: "/images/landing/gildehallen-fest.jpg", alt: "Dekket bord under lysslyngene i Gildehallen mens festen er i gang" },
 ];
 
@@ -37,8 +36,8 @@ const DESKTOP: Slide[] = [
   GILDEHALLEN,
   { src: "/images/landing/brudepar-bil.jpg", alt: "Brudepar ved en rød veteranbil på Østgaard" },
   { src: "/images/landing/paviljong-sommer.jpg", alt: "Paviljongen ved dammen en sommerdag" },
-  { src: "/images/landing/brudepar-klem.jpg", alt: "Brudepar som klemmer hverandre i hagen på Østgaard" },
   { src: "/images/landing/gildehallen-gjester.jpg", alt: "Gjester som ler under talene i Gildehallen" },
+  { src: "/images/landing/brudepar-klem.jpg", alt: "Brudepar som klemmer hverandre i hagen på Østgaard" },
   { src: "/images/landing/lavetoppen-lysekroner.jpg", alt: "Lysekroner og draperier i taket i Låvetoppen under festen" },
   { src: "/images/landing/lavetoppen-dekket.jpg", alt: "Låvetoppen dekket til bryllup med runde bord og blomster" },
 ];
