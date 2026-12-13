@@ -116,7 +116,7 @@ export default function LokalerPage() {
                 />
               </summary>
               <div className="pb-6">
-                <VenueGallery name={v.name} images={images} />
+                <VenueGallery name={v.name} images={images} collage />
                 <p className="mt-4 text-[0.9rem] leading-relaxed text-muted-foreground">{v.text}</p>
                 <dl className="mt-4 flex flex-wrap gap-x-7 gap-y-3 text-[0.88rem]">
                   <div className="flex flex-col">
