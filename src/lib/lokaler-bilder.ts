@@ -80,8 +80,11 @@ export const VENUE_IMAGES: Record<string, GalleryImage[]> = {
   ],
   "Kurommet": [
     { src: "/images/landing/kurommet.jpg", alt: "Kurommet satt opp til kurs med langbord og hvite steinvegger" }, // Østgaard
-    { src: "/images/landing/lokaler/kurommet-01.jpg", alt: "Gjest ler under middagen i Kurommet" }, // Birthe Havnes
+    { src: "/images/landing/lokaler/kurommet-04.jpg", alt: "Langbord dekket med hvite servietter og grønn bordløper foran kutegningene på veggen i Kurommet" }, // Østgaard
     { src: "/images/landing/lokaler/kurommet-02.jpg", alt: "Par ved bordet i Kurommet" }, // Birthe Havnes
+    { src: "/images/landing/lokaler/kurommet-05.jpg", alt: "Langt bord dekket til selskap i Kurommet, med hvite steinvegger og vinduer mot hagen" }, // Østgaard
+    { src: "/images/landing/lokaler/kurommet-06.jpg", alt: "Bord med blomster og lys foran lerretet i Kurommet" }, // Østgaard
+    { src: "/images/landing/lokaler/kurommet-07.jpg", alt: "Bord dekket med rosa lys og blomster under vinduet i Kurommet" }, // Østgaard
     { src: "/images/landing/lokaler/kurommet-03.jpg", alt: "Par skåler i Kurommet" }, // Birthe Havnes
   ],
   "Fru Østgaard": [
