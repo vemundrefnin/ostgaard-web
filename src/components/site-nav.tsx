@@ -54,8 +54,10 @@ export function SiteNav() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Nederste polstring følger iPhone-ens trygge sone, så knappene ikke havner
+  // i de avrundede hjørnene eller under hjemstreken.
   const bottomBar = (
-    <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-[1fr_auto] gap-2 border-t bg-background/95 p-2 backdrop-blur sm:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-[1fr_auto] gap-2 border-t bg-background/95 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur sm:hidden">
       <Link href="/visning" className={`${cta} py-3`} data-cta="Book visning (bunn)">
         Book gratis visning
       </Link>
@@ -107,7 +109,7 @@ export function SiteNav() {
           <nav
             id="mobilmeny"
             aria-label="Meny"
-            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-background px-6 pt-16 pb-8"
+            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-background px-6 pt-16 pb-[calc(2rem+env(safe-area-inset-bottom))]"
           >
             <button
               type="button"

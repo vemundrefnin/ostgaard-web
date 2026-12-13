@@ -27,7 +27,7 @@ const SHORTCUTS = [
 
 export default function MarketingLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="mork min-h-screen bg-background pb-16 text-foreground sm:pb-0">
+    <div className="mork min-h-screen bg-background pb-[calc(4rem+env(safe-area-inset-bottom))] text-foreground sm:pb-0">
       <SiteNav />
 
       {children}
