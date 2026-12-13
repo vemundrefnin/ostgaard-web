@@ -33,7 +33,12 @@ const NAV_FORSIDE = NAV.slice(0, 4);
 const cta =
   "inline-flex items-center justify-center border border-primary bg-primary px-4 py-2 text-xs tracking-[0.2em] whitespace-nowrap uppercase text-primary-foreground transition-colors hover:bg-primary/90";
 
-export function SiteNav() {
+/**
+ * `showEvents` er false når det ikke ligger noen kommende arrangementer ute,
+ * så menyen ikke lenker til en del av forsiden som er skjult.
+ */
+export function SiteNav({ showEvents = true }: { showEvents?: boolean }) {
+  const links = showEvents ? NAV : NAV.filter((item) => item.href !== "/#arrangementer");
   const [open, setOpen] = useState(false);
   const isHome = usePathname() === "/";
 
@@ -119,7 +124,7 @@ export function SiteNav() {
             >
               <X className="size-5" />
             </button>
-            {NAV.map((item) => (
+            {links.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -162,7 +167,7 @@ export function SiteNav() {
             Østgaard
           </Link>
           <nav className="hidden items-center gap-4 xl:flex" aria-label="Hovedmeny">
-            {NAV.map((item) => (
+            {links.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -198,7 +203,7 @@ export function SiteNav() {
             aria-label="Meny"
             className="absolute inset-x-0 top-full flex h-[calc(100dvh-100%)] flex-col overflow-y-auto border-t bg-background px-4 py-6 xl:hidden"
           >
-            {NAV.map((item) => (
+            {links.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

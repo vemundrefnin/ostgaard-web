@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { ArrowRight } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { upcomingEvents } from "@/lib/wix-events";
 
 const FOOT_LABEL = "mb-1.5 text-[0.6rem] tracking-[0.2em] uppercase text-muted-foreground";
 
@@ -25,10 +26,15 @@ const SHORTCUTS = [
  * systemet og lenkes ut; disse sidene skal aldri erstatte de flytene.
  */
 
-export default function MarketingLayout({ children }: { children: ReactNode }) {
+export default async function MarketingLayout({ children }: { children: ReactNode }) {
+  // Uten kommende arrangementer er den delen skjult på forsiden, så lenkene
+  // dit tas bort fra menyen og bunnen også. Samme kilde og mellomlager som forsiden.
+  const showEvents = (await upcomingEvents(1)).length > 0;
+  const shortcuts = showEvents ? SHORTCUTS : SHORTCUTS.filter((s) => s.href !== "/#arrangementer");
+
   return (
     <div className="mork min-h-screen bg-background pb-[calc(4rem+env(safe-area-inset-bottom))] text-foreground sm:pb-0">
-      <SiteNav />
+      <SiteNav showEvents={showEvents} />
 
       {children}
 
@@ -97,7 +103,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
             <div className="px-5 py-6">
               <p className={FOOT_LABEL}>Snarveier</p>
               <ul>
-                {SHORTCUTS.map((l) => (
+                {shortcuts.map((l) => (
                   <li key={l.href}>
                     <Link
                       href={l.href}

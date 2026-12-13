@@ -128,19 +128,71 @@
 .hero-slide.is-active {
   opacity: 1;
 }
-.hero-slide.is-moving img {
-  animation: hero-zoom 8s ease-out forwards;
+/* Toppbildene glir sakte innover mens de vises. Glitteret følger med. */
+.hero-slide {
+  container-type: size;
+}
+.hero-slide.is-moving img,
+.hero-slide.is-moving .hero-glitter {
+  animation: hero-zoom 8s linear forwards;
 }
 @keyframes hero-zoom {
   from {
     transform: scale(1);
   }
   to {
-    transform: scale(1.06);
+    transform: scale(1.12);
+  }
+}
+.hero-glitter {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* Samme utsnitt som object-cover på et bilde i formatet 2000 x 1334. */
+.hero-glitter-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, calc(100cqh * 1.4993));
+  height: max(100cqh, calc(100cqw / 1.4993));
+  transform: translate(-50%, -50%);
+}
+.hero-glitter span {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(closest-side, hsl(45 100% 97%), hsl(40 100% 75% / 0.5) 30%, transparent 55%),
+    linear-gradient(hsl(45 100% 92%), hsl(45 100% 92%)) center / 100% 2px no-repeat,
+    linear-gradient(hsl(45 100% 92%), hsl(45 100% 92%)) center / 2px 100% no-repeat;
+  -webkit-mask: radial-gradient(closest-side, #000 40%, transparent);
+  mask: radial-gradient(closest-side, #000 40%, transparent);
+  animation: hero-glitter var(--glitter-dur) ease-in-out var(--glitter-delay) infinite;
+}
+@keyframes hero-glitter {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1) rotate(20deg);
+  }
+  55% {
+    opacity: 0.85;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-slide.is-moving img {
+  .hero-slide.is-moving img,
+  .hero-slide.is-moving .hero-glitter {
     animation: none;
+  }
+  .hero-glitter {
+    display: none;
   }
 }
