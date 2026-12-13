@@ -94,9 +94,10 @@ export default function PrisPage() {
           </ul>
         </section>
 
-        {/* Det som er med og tilleggene, lukket til man trykker */}
+        {/* Det som er med står åpent fra start, så det er tydelig hva prisen
+            dekker når folk sammenligner. Tilleggene er lukket til man trykker. */}
         <section className="mt-8 border-t">
-          <details className="group border-b">
+          <details open className="group border-b">
             <summary className={SUMMARY}>
               Dette ligger i kuvertprisen
               <ChevronDown aria-hidden className={CHEVRON} />
