@@ -19,7 +19,6 @@ export const VENUE_IMAGES: Record<string, GalleryImage[]> = {
     { src: "/images/landing/lokaler/gildehallen-10.jpg", alt: "Brudeparet ved bordet under lysslyngene i Gildehallen" }, // Birthe Havnes
     { src: "/images/landing/lokaler/gildehallen-11.jpg", alt: "Gjester ler under talene i Gildehallen" }, // Birthe Havnes
     { src: "/images/landing/lokaler/gildehallen-12.jpg", alt: "Tale med mikrofon i Gildehallen" }, // Birthe Havnes
-    { src: "/images/landing/lokaler/gildehallen-13.jpg", alt: "Brudeparet danser mellom steinsøylene i Gildehallen" }, // Birthe Havnes
     { src: "/images/landing/lokaler/gildehallen-14.jpg", alt: "Brudeparet og gjestene danser i Gildehallen" }, // Birthe Havnes
     { src: "/images/landing/lokaler/gildehallen-15.jpg", alt: "Bruden danser i Gildehallen sent på kvelden" }, // Birthe Havnes
     { src: "/images/landing/lokaler/gildehallen-16.jpg", alt: "Dans under lysslyngene i Gildehallen" }, // Birthe Havnes
@@ -35,8 +34,6 @@ export const VENUE_IMAGES: Record<string, GalleryImage[]> = {
     { src: "/images/landing/lokaler/gildehallen-26.jpg", alt: "Mat og vin på bordet" }, // Sara Kiserud
     { src: "/images/landing/lokaler/gildehallen-27.jpg", alt: "Gjester mingler i Gildehallen" }, // Sara Kiserud
     { src: "/images/landing/lokaler/gildehallen-28.jpg", alt: "Bartenderen bak baren" }, // Sara Kiserud
-    { src: "/images/landing/lokaler/gildehallen-29.jpg", alt: "Glass med rødvin på baren" }, // Sara Kiserud
-    { src: "/images/landing/lokaler/gildehallen-30.jpg", alt: "Øl tappes i baren" }, // Sara Kiserud
     { src: "/images/landing/lokaler/gildehallen-31.jpg", alt: "Musiker spiller i Gildehallen" }, // Sara Kiserud
     { src: "/images/landing/lokaler/gildehallen-32.jpg", alt: "Servitør skjenker i baren" }, // Sara Kiserud
   ],
@@ -59,7 +56,10 @@ export const VENUE_IMAGES: Record<string, GalleryImage[]> = {
     { src: "/images/landing/lokaler/lavetoppen-16.jpg", alt: "Gjester står på stolene og feirer i Låvetoppen" }, // Helene Nøkland Lund
     { src: "/images/landing/lokaler/lavetoppen-17.jpg", alt: "Middag i Låvetoppen med bilder på lerretet" }, // Helene Nøkland Lund
     { src: "/images/landing/lokaler/lavetoppen-18.jpg", alt: "Låvetoppen full av gjester under draperiene og lysekronen" }, // Helena Christerdotter
-    { src: "/images/landing/lokaler/lavetoppen-19.jpg", alt: "Messingbjelle på en takbjelke i Låvetoppen" }, // Helena Christerdotter
+    { src: "/images/landing/lokaler/lavetoppen-30.jpg", alt: "Brudeparet med langt slør ved velkomstskiltet utenfor lokalet", position: "50% 68%" }, // Æva Studio
+    { src: "/images/landing/lokaler/lavetoppen-31.jpg", alt: "Rundt bord med blomster og levende lys i mørket" }, // Æva Studio
+    { src: "/images/landing/lokaler/lavetoppen-32.jpg", alt: "Kuvert med glass, bestikk og bordkort på hvit duk" }, // Æva Studio
+    { src: "/images/landing/lokaler/lavetoppen-33.jpg", alt: "Blomster og fargede lys på bordet i Låvetoppen", position: "50% 57%" }, // Æva Studio
   ],
   "Paviljongen": [
     { src: "/images/landing/lokaler/paviljongen-01.jpg", alt: "Paviljongen ved dammen omgitt av grønne trær" }, // Sara Kiserud
@@ -69,12 +69,15 @@ export const VENUE_IMAGES: Record<string, GalleryImage[]> = {
     { src: "/images/landing/lokaler/paviljongen-05.jpg", alt: "Brygga på dammen en sommerdag" }, // Sara Kiserud
     { src: "/images/landing/lokaler/paviljongen-06.jpg", alt: "Kvinne står i paviljongen ved dammen" }, // Sara Kiserud
     { src: "/images/landing/lokaler/paviljongen-07.jpg", alt: "Brudepar i paviljongen" }, // Christina Aakervik
-    { src: "/images/landing/lokaler/paviljongen-08.jpg", alt: "Brud med slør ved dammen" }, // Helena Christerdotter
     { src: "/images/landing/lokaler/paviljongen-09.jpg", alt: "Utevielse ved paviljongen med gjester på plenen" }, // Helena Christerdotter
     { src: "/images/landing/lokaler/paviljongen-10.jpg", alt: "Vielse i paviljongen ved dammen" }, // Helena Christerdotter
     { src: "/images/landing/lokaler/paviljongen-11.jpg", alt: "Utevielse ved dammen sett ovenfra" }, // Helena Christerdotter
     { src: "/images/landing/lokaler/paviljongen-12.jpg", alt: "Stoler satt ut til vielse foran paviljongen" }, // Helena Christerdotter
     { src: "/images/landing/lokaler/paviljongen-13.jpg", alt: "Andehuset og flåten på dammen" }, // Helena Christerdotter
+    { src: "/images/landing/lokaler/paviljongen-30.jpg", alt: "Brudeparet ser på hverandre i paviljongen ved dammen", position: "50% 84%" }, // Æva Studio
+    { src: "/images/landing/lokaler/paviljongen-31.jpg", alt: "Brudeparet kysser under taket i paviljongen" }, // Æva Studio
+    { src: "/images/landing/lokaler/paviljongen-32.jpg", alt: "Brudeparet på gangbroen med buketten", position: "50% 56%" }, // Æva Studio
+    { src: "/images/landing/lokaler/paviljongen-33.jpg", alt: "Bruden smiler over skulderen ved dammen", position: "50% 46%" }, // Æva Studio
     { src: "/images/landing/lokaler/paviljongen-14.jpg", alt: "Brudeparet kysser ved paviljongen" }, // Birthe Havnes
     { src: "/images/landing/lokaler/paviljongen-15.jpg", alt: "Brudeparet ved dammen om høsten" }, // Helene Nøkland Lund
   ],
