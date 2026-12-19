@@ -31,6 +31,7 @@ const PHONE: Slide[] = [
   { src: "/images/landing/hovedhuset-regnbue.jpg", alt: "Hovedhuset på Østgaard med regnbue over" },
   { src: "/images/landing/lavetoppen-bord.jpg", alt: "Dekket bord med blomster og lys i Låvetoppen" },
   { src: "/images/landing/gildehallen-fest.jpg", alt: "Dekket bord under lysslyngene i Gildehallen mens festen er i gang" },
+  { src: "/images/landing/brudepar-blomsterhage.jpg", alt: "Brudepar som kysser blant blomstene i hagen på Østgaard" }, // Æva Studio
 ];
 
 const DESKTOP: Slide[] = [
