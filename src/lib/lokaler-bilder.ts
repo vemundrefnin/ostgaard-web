@@ -60,6 +60,13 @@ export const VENUE_IMAGES: Record<string, GalleryImage[]> = {
     { src: "/images/landing/lokaler/lavetoppen-31.jpg", alt: "Rundt bord med blomster og levende lys i mørket" }, // Æva Studio
     { src: "/images/landing/lokaler/lavetoppen-32.jpg", alt: "Kuvert med glass, bestikk og bordkort på hvit duk" }, // Æva Studio
     { src: "/images/landing/lokaler/lavetoppen-33.jpg", alt: "Blomster og fargede lys på bordet i Låvetoppen", position: "50% 57%" }, // Æva Studio
+    { src: "/images/landing/lokaler/lavetoppen-40.jpg", alt: "Låvetoppen dekket til fest med runde bord og lysekroner" }, // Erik Thomas Kirkman
+    { src: "/images/landing/lokaler/lavetoppen-41.jpg", alt: "Dansegulvet i Låvetoppen sent på kvelden" }, // Erik Thomas Kirkman
+    { src: "/images/landing/lokaler/lavetoppen-42.jpg", alt: "Forrett med serranoskinke og ruccola" }, // Erik Thomas Kirkman
+    { src: "/images/landing/lokaler/lavetoppen-43.jpg", alt: "Bord med blomster og levende lys i kveldslyset" }, // Erik Thomas Kirkman
+    { src: "/images/landing/lokaler/lavetoppen-44.jpg", alt: "Middag i Låvetoppen under draperiene" }, // Erik Thomas Kirkman
+    { src: "/images/landing/lokaler/lavetoppen-45.jpg", alt: "Dessert med bringebær ved et dekket bord" }, // Erik Thomas Kirkman
+    { src: "/images/landing/lokaler/lavetoppen-46.jpg", alt: "Hovedrett med rødvin ved et dekket bord" }, // Erik Thomas Kirkman
   ],
   "Paviljongen": [
     { src: "/images/landing/lokaler/paviljongen-01.jpg", alt: "Paviljongen ved dammen omgitt av grønne trær" }, // Sara Kiserud
@@ -80,6 +87,13 @@ export const VENUE_IMAGES: Record<string, GalleryImage[]> = {
     { src: "/images/landing/lokaler/paviljongen-33.jpg", alt: "Bruden smiler over skulderen ved dammen", position: "50% 46%" }, // Æva Studio
     { src: "/images/landing/lokaler/paviljongen-14.jpg", alt: "Brudeparet kysser ved paviljongen" }, // Birthe Havnes
     { src: "/images/landing/lokaler/paviljongen-15.jpg", alt: "Brudeparet ved dammen om høsten" }, // Helene Nøkland Lund
+    { src: "/images/landing/lokaler/paviljongen-40.jpg", alt: "Paviljongen pyntet til vielse med stolene satt ut" }, // Erik Thomas Kirkman
+    { src: "/images/landing/lokaler/paviljongen-41.jpg", alt: "Vielse ved paviljongen sett fra hagen" }, // Erik Thomas Kirkman
+    { src: "/images/landing/lokaler/paviljongen-42.jpg", alt: "Hvite ender svømmer i dammen" }, // Erik Thomas Kirkman
+    { src: "/images/landing/lokaler/paviljongen-43.jpg", alt: "And hviler på steinene i dammen" }, // Erik Thomas Kirkman
+    { src: "/images/landing/lokaler/paviljongen-44.jpg", alt: "Paviljongen bak blomster ved dammen" }, // Erik Thomas Kirkman
+    { src: "/images/landing/lokaler/paviljongen-45.jpg", alt: "Gjestene samlet til vielse ved dammen" }, // Erik Thomas Kirkman
+    { src: "/images/landing/lokaler/paviljongen-46.jpg", alt: "Blomsterpynt ved inngangen til paviljongen" }, // Erik Thomas Kirkman
   ],
   "Kurommet": [
     { src: "/images/landing/kurommet.jpg", alt: "Kurommet satt opp til kurs med langbord og hvite steinvegger" }, // Østgaard

@@ -188,7 +188,7 @@ export default function LokalerPage() {
       </section>
 
       <p className="mx-auto max-w-3xl px-5 py-4 text-xs text-muted-foreground">
-        Foto: Birthe Havnes, Sara Kiserud, Æva Studio, Helene Nøkland Lund, Helena Christerdotter og Christina Aakervik
+        Foto: Birthe Havnes, Sara Kiserud, Æva Studio, Helene Nøkland Lund, Helena Christerdotter, Christina Aakervik og Erik Thomas Kirkman
       </p>
     </main>
   );

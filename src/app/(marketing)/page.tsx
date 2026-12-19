@@ -335,7 +335,7 @@ export default async function LandingPage() {
       </section>
 
       <p className="mx-auto max-w-6xl px-5 py-4 text-xs text-muted-foreground">
-        Foto: Birthe Havnes, Sara Kiserud og Æva Studio
+        Foto: Birthe Havnes, Sara Kiserud, Æva Studio og Erik Thomas Kirkman
       </p>
     </main>
   );
