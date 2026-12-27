@@ -29,6 +29,7 @@ const PHONE: Slide[] = [
   { src: "/images/landing/paviljong-dammen.jpg", alt: "Hvit paviljong som speiler seg i dammen på Østgaard" },
   { src: "/images/landing/brud-inngang-gildehallen.jpg", alt: "Brudeparet går inn i Gildehallen under lysslyngene" },
   { src: "/images/landing/hovedhuset-regnbue.jpg", alt: "Hovedhuset på Østgaard med regnbue over" },
+  { src: "/images/landing/lavetoppen-dansegulv.jpg", alt: "Dansegulvet i Låvetoppen under lysekronene og draperiene" }, // Erik Thomas Kirkman
   { src: "/images/landing/lavetoppen-bord.jpg", alt: "Dekket bord med blomster og lys i Låvetoppen" },
   { src: "/images/landing/gildehallen-fest.jpg", alt: "Dekket bord under lysslyngene i Gildehallen mens festen er i gang" },
   { src: "/images/landing/brudepar-blomsterhage.jpg", alt: "Brudepar som kysser blant blomstene i hagen på Østgaard" }, // Æva Studio
